@@ -1,0 +1,505 @@
+{
+ "AGROBANK": {
+  "as_title": "Agrobank Mobile App",
+  "developer": "AGROBANK, ATB",
+  "gp_released": "19-mar, 2019",
+  "icon": "https://play-lh.googleusercontent.com/RHFefZVUG-N9L9_-PA3NwU9NkLlUgALApzlYpVKtdDhm5dno3FsKg-IdgS8vGL7IVsevMSr_4LDHTBF9eyZr2wA",
+  "title": "Agrobank"
+ },
+ "ALIF SHOP": {
+  "as_title": "Alif Shop: Nasiya bilan xarid App",
+  "developer": "Aliftech",
+  "gp_released": "16-dek, 2021",
+  "icon": "https://play-lh.googleusercontent.com/2HtUZ-5xIEZYlbjy8aYbHOHdNMUYnxRZojQDTw9ePtRdXg-tj1XLeFtqNwwnCrbuWi0uk62uxmnX18YnxQLppXk",
+  "title": "Alif Shop: маркетплейс техники"
+ },
+ "ALIF TECH": {
+  "as_title": "Alif: переводы, оплаты, насия App",
+  "developer": "Alif",
+  "gp_released": "11-dek, 2017",
+  "icon": "https://play-lh.googleusercontent.com/4gkll5xxGPIaCXSslBOiIsHhMYCudh-QNRz0AfynK8G4pQjYfy-5joN0acUCY4Aj9kDWiZyqpq5pwGYlGVVo",
+  "title": "Alif — QR, keshbek, nasiya"
+ },
+ "ALOQABANK": {
+  "as_title": "Zoomrad App",
+  "developer": "AloqaBank",
+  "gp_released": "25-okt, 2020",
+  "icon": "https://play-lh.googleusercontent.com/JUPOLODMoH3s-x2OiOc2fWP6PFP93x1T_h3opQmfzs-yJaONR8gn4xbstLf51mtj3Nj4HxzYa7-siwPHsy4m",
+  "title": "Zoomrad"
+ },
+ "ALSKOM MOBILE": {
+  "as_title": "XOTIRJAM App",
+  "developer": "Alskom Sugurta Kompaniyasi AJ",
+  "gp_released": "26-sen, 2024",
+  "icon": "https://play-lh.googleusercontent.com/eaXZVZA1F6dz71Rzw2HaYF5kBUuCc36opKYT5Ui7jJ1Ehj0kgGiYbyivusuhcNkYNRh0IW-kEPKMzwau2pDndw",
+  "title": "XOTIRJAM"
+ },
+ "ANOR BANK": {
+  "as_title": "Anorbank App",
+  "developer": "AO ANOR BANK",
+  "gp_released": "3-avg, 2021",
+  "icon": "https://play-lh.googleusercontent.com/qKpNlxph7g0PstCP0sZoaySCyqM8s-jsGYr_YHLM1ExbKQlgE-kDr4p0CzbbqIm9tgJaMpsJ3RsZF0XmmKp_",
+  "title": "Anorbank"
+ },
+ "APEX BANK": {
+  "as_title": "APEX: Mobile Online Bank App",
+  "developer": "APEX BANK, AJ",
+  "gp_released": "26-sen, 2024",
+  "icon": "https://play-lh.googleusercontent.com/l1XNDeXLSVLe4O-yKBuOgzGuAl4LDuT2g8r2p-bSyOYlu2gQSeCnFI1S3aXZYgOA27fshxqPNREfA50zNUVkgg",
+  "title": "APEX: Мобильный Онлайн-Банк"
+ },
+ "ASAKABANK": {
+  "as_title": "Asakabank App",
+  "developer": "«Asakabank» aksiyadorlik jamiyati",
+  "gp_released": "12-avg, 2021",
+  "icon": "https://play-lh.googleusercontent.com/hAbTyTg-XH0tv0Jl2BXBsQlsGyQHWVjIyTjzISHvYGSFXn0YOrfdpm-31jvqz81xrCnj0LpLGpTxIR4TnN3zPw",
+  "title": "Asakabank"
+ },
+ "ASAXIY MARKET": {
+  "as_title": "Asaxiy Market App",
+  "developer": "asaxiy uz",
+  "gp_released": "19-sen, 2020",
+  "icon": "https://play-lh.googleusercontent.com/CNYp6B4qxhH22IchGgbr9DmrAnFQmOqzviNcBOG7C2_wqfmfW-DuEVunUbgT8Rrzi9LbHiil-lObeyxg6a5ISA",
+  "title": "Asaxiy Market"
+ },
+ "ASIA ALLIANCE BANK": {
+  "as_title": "Alliance Pay App",
+  "developer": "JSCB Asia Alliance Bank",
+  "gp_released": "20-iyn, 2024",
+  "icon": "https://play-lh.googleusercontent.com/ozZ20jb8_dEVdC09SAgGP5dYkJlBYxWmQZBVTnICPTqaQwBipWcwTBMHNdf1nRY3BIomF8njXFIFvV0TPLEa",
+  "title": "Alliance Pay"
+ },
+ "ATTO": {
+  "as_title": "ATTO App",
+  "developer": "ATTO",
+  "gp_released": "31-dek, 2019",
+  "icon": "https://play-lh.googleusercontent.com/lkfuzw3r-OrwYz9k9Ckx8CrXo67RsU9jsGVVkWFHXa1kUThC0LvBmyX8_XXQ-qLUSoidZ_et40bCBTTEwzJY",
+  "title": "ATTO"
+ },
+ "AVO BANK": {
+  "as_title": "AVO — onlayn bank O'zbekiston App",
+  "developer": "АО \"AVO bank\"",
+  "gp_released": "28-sen, 2023",
+  "icon": "https://play-lh.googleusercontent.com/EqlYCbEbe04b92Iw6_HPtClpmLK2kdESIRljGHdPni3PFywkKl-srvLJZNSLagGiyosUEDvJ9eqOAMHFCfcb",
+  "title": "AVO — онлайн банк Узбекистана"
+ },
+ "BANK IPAK YO'LI": {
+  "as_title": "Ipak Yuli Mobile: Onlayn Bank App",
+  "developer": "JSICB \"Ipak Yuli\"",
+  "gp_released": "11-dek, 2018",
+  "icon": "https://play-lh.googleusercontent.com/76tuK60906CeD-VYGVAD_g6I9e9p25hbI1PJW0_T7YVZlAtZMEcYRVtYdcx1vimEECETQTmeGsjYe2JDFLh1tQ",
+  "title": "Ipak Yuli Mobile: Onlayn Bank"
+ },
+ "BEELAB": {
+  "as_title": "Beepul: платежи и переводы App",
+  "developer": "BEELAB, AKSIYADORLIK JAMIYATI",
+  "gp_released": "19-sen, 2016",
+  "icon": "https://play-lh.googleusercontent.com/3KWFNeyloeqrAz0Jh1UAqcs2D42OP8Vxc60HBEY6kA5p3F4rLbu0ul4FSz2RrjW2On95zMoIoZVPpTgkg-mX",
+  "title": "Beepul: платежи и переводы"
+ },
+ "BIZNESNI RIVOJLANTIRISH BANKI": {
+  "as_title": "BRB App",
+  "developer": "Biznesni rivojlantirish bank ATB",
+  "gp_released": "10-noy, 2020",
+  "icon": "https://play-lh.googleusercontent.com/KXXQ6a6tnzkj0NvuhWyTAoQPZ2oKXQP4m8-b2DmGz8xLJ-0UpdL2xVk3pyB07uWeGa_aQvtx4GVtcCnXGPvrbg",
+  "title": "BRB"
+ },
+ "BRIO GROUP": {
+  "as_title": "OSON - платежи и переводы App",
+  "developer": "JSC «BRIO GROUP»",
+  "gp_released": "9-okt, 2017",
+  "icon": "https://play-lh.googleusercontent.com/LKPmBzWYH28agNTykCR-n4qX0E2LdijnS14Tw0cTy-A1nRtuHk9zW1FyUTAmMxYXRxzgV_4615qjbOR41lJysw",
+  "title": "OSON - переводы и платежи"
+ },
+ "CENTER FOR DIGITAL TECHNOLOGY AND INNOVATION": {
+  "as_title": "Приложение «A-Pay: Кешбэк до 3% всем» — App Store",
+  "developer": "CENTER FOR DIGITAL TECHNOLOGY AND INNOVATION",
+  "gp_released": "20-may, 2022",
+  "icon": "https://play-lh.googleusercontent.com/L4QM547hOqF-hQhHWFmZA6PM0Wtd-5CP9os4ckY16FU2hgRaYzckzMawhbW1dCpOA5C4DkOD5qfQnpWtQ8h2",
+  "title": "A-Pay: Pul o‘tkazish, keshbek"
+ },
+ "CHAKANA": {
+  "as_title": "Chakana.uz App",
+  "developer": "AGROBANK, ATB",
+  "gp_released": "12-okt, 2020",
+  "icon": "https://play-lh.googleusercontent.com/dM8VKy0mE1RQprQNCG6e5xGi__bGUD-Hixxm0KzjzKB29s2HzabYkiat-O01Sxaha4HhsjmxVjagH5K3zFtD88g",
+  "title": "Chakana"
+ },
+ "CHOYKHONA": {
+  "as_title": "iWon App",
+  "developer": "iWon developer team",
+  "gp_released": "14-iyn, 2021",
+  "icon": "https://play-lh.googleusercontent.com/ynlMLKF9OxHHzDcCki7OJCyNv7xhmgbi2P4JP8HElb36SMIPqlXfZEAI3BNXhWqNReOoGpVhn7RdAdACQX5CkA",
+  "title": "iWon client"
+ },
+ "CLICK": {
+  "as_title": "Click SuperApp－Wallet・Payments App",
+  "developer": "Click JSC",
+  "gp_released": "28-noy, 2013",
+  "icon": "https://play-lh.googleusercontent.com/iad04DOqJxjnJl60h2zDkXXerl7EHfuav4VBpE1VjNi6VTLOcHpw5nobRceP2l3aqdjtmYw2eSiMPJzVSSHD",
+  "title": "Click SuperApp"
+ },
+ "DAVR-BANK": {
+  "as_title": "Davr Mobile 2.0 App",
+  "developer": "Davrbank",
+  "gp_released": "4-may, 2024",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYk-AO6s3d99BhqDvmC_WswXWRKXxSQGeAPRChSoeBdCgWdSb65r99w-mYNM_df6sy2MoE7gDUuPYCcAXhAL0fPkAai8Q",
+  "title": "Davr Mobile 2.0"
+ },
+ "FLYMART": {
+  "as_title": "Flymart App",
+  "developer": "Flymart LLC",
+  "gp_released": "22-iyn, 2023",
+  "icon": "https://play-lh.googleusercontent.com/DaCJI4V36R6xrCXMsH2tU6kxv7fRvTtA1V1nritdE4fs6dX1cuHUyxubVAf4kmoOyxoqVBPUhgkAN-L78WVg",
+  "title": "Flymart - Xarid qilish oson"
+ },
+ "FUTURE OPEN TECHNOLOGY GROUP": {
+  "as_title": "Open Card: карта рассрочки App",
+  "developer": "Future Open Technology Group JSC",
+  "gp_released": "23-fev, 2023",
+  "icon": "https://play-lh.googleusercontent.com/R0NF0a61ECqU0wEDq0CcM85RvgbckAN8tKpr-x8_QG26Oc9100whXmpYyGJUtaig-WCZDWnSEd7BGt--4jdmBw",
+  "title": "Open Muddatli to'lov"
+ },
+ "GARANT BANK": {
+  "as_title": "Garant bank Узбекистан App",
+  "developer": "АО «Garant bank»",
+  "gp_released": "5-mar, 2024",
+  "icon": "https://play-lh.googleusercontent.com/rmmp2DzAaXCjIISmsrCVR9AztKeLQhwVZuUMc7yv7-EnfxyLD7xZ5b58AW4NsVGinbsPBR-1721bpVf2hU82zZM",
+  "title": "Garant bank"
+ },
+ "HAMKORBANK": {
+  "as_title": "Hamkor・онлайн банк Узбекистана App",
+  "developer": "Hamkorbank",
+  "gp_released": "13-may, 2022",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbjepKhfRypzzS5DleHS_J2FfSec-lChhXJjMxQzhC9ajqGE6Xf38QzcrEVoWlSXokJ7LIL6MB0FUhRYAl3jRrdbwfq-AM",
+  "title": "Hamkor・онлайн банк Узбекистана"
+ },
+ "HAYOT BANK": {
+  "as_title": "Hayot Business App",
+  "developer": "HayotBank",
+  "gp_released": "2-mar, 2024",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYSTrr0LxyguaPWzItJ9aZ42f92q9_VT1nwP4n2_WvMyicAMhI74C5CKrzMPIuc48JLigKmudIQWSvphKPD-25rw9y3",
+  "title": "Hayot Bank"
+ },
+ "IMPEX INSURANCE": {
+  "developer": "IMPEX-INSURANCE",
+  "gp_released": "6-iyn, 2023",
+  "icon": "https://play-lh.googleusercontent.com/aDdL1unkorCqQuQVgACRYn-9D0NTNvow-sfav0_-gCT-ykd7-5JowTd0sniXDpHLaRkXl1ONZSaD7OEaqMxMgw",
+  "title": "Impex Insurance"
+ },
+ "INFINBANK": {
+  "as_title": "InfinBANK App",
+  "developer": "InfinBANK",
+  "gp_released": "27-fev, 2019",
+  "icon": "https://play-lh.googleusercontent.com/aUWaM_60UULdjKEMG-po_4nJAKcHTw5f1GLZ5ezopdSgjSYdox49biOFDrECsojA9TBJnDRI5OKFiDy1yiC4-nw",
+  "title": "InfinBank"
+ },
+ "INSPIRED": {
+  "as_title": "payme - переводы и платежи App",
+  "developer": "Paymego",
+  "gp_released": "25-mar, 2016",
+  "icon": "https://play-lh.googleusercontent.com/034aljpgwQaMpJ7-n_4H6_6TsXqC2SBhL3HC5dGDq5rDQlEDMDvYG7Z93xS9Vse9zjyZ1RBXck4NYS2nzgPjtw",
+  "title": "payme - переводы и платежи"
+ },
+ "IPOTEKA-BANK": {
+  "as_title": "Ipoteka Mobile App",
+  "developer": "IPOTEKABANK",
+  "gp_released": "13-apr, 2026",
+  "icon": "https://play-lh.googleusercontent.com/coF5XLL8osAoTLxQNhOAYBi2qI-KOekIOTKGt5EkOz9PTJ3JGqHma82BEpS6Pq0uCigyMAA23Pex7ruHoNsW",
+  "title": "Ipoteka Mobile"
+ },
+ "KAPITAL SUG'URTA": {
+  "developer": "Kapital Sug'urta",
+  "gp_released": "31-yan, 2023",
+  "icon": "https://play-lh.googleusercontent.com/dVCWyd20Sa7uQw1EVKcjgS4HXtulHaMbTUZQ2AekbfWPlDfbZjhFwlE5x-G6F2xmj__YYGrwI7gzOFn8woOw118",
+  "title": "Kapital Sug'urta"
+ },
+ "KAPITALBANK": {
+  "as_title": "Kapitalbank App",
+  "developer": "KAPITALBANK, ATB",
+  "gp_released": "14-okt, 2021",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYD1erB2-d2CGoGcTDl_FlzpXIHZ_rlnXh7Wqyz8iNjIrP2TRsdC1-KB-xT_9GSKLps0FdX4H4kInsVVEC_AZYWDhPNWw",
+  "title": "Kapitalbank"
+ },
+ "KDB BANK O'ZBEKISTON": {
+  "as_title": "KDBUz Mobile App",
+  "developer": "KDB BANK UZBEKISTAN",
+  "gp_released": "4-may, 2023",
+  "icon": "https://play-lh.googleusercontent.com/kQGN4YTS_y4d8JOYt-NjvR8EUf5PnYVDqP0CFvjoKgDMdhTGh0AsV1eNh5sz2VvUxOt67gunUEQ1P6aw9btvtw",
+  "title": "KDBUz Mobile"
+ },
+ "LIMON PAY": {
+  "as_title": "Limon Pay App",
+  "developer": "LimonPay JSC",
+  "gp_released": "16-yan, 2023",
+  "icon": "https://play-lh.googleusercontent.com/iJCmgKVR7JbNu5bmSq_c5M2njY-6uq6N9LuxNKir7hCPUYLqeeHiYaPn83DuQP2Mlj4AB11fHKNJ8BFrvHzwLQ",
+  "title": "Limon Pay"
+ },
+ "MARKETPLACE TRADING": {
+  "as_title": "Sello Pay: Payments, Transfers App",
+  "developer": "Sello.uz",
+  "gp_released": "22-yan, 2022",
+  "icon": "https://play-lh.googleusercontent.com/4YmoYwYbierZi2Oxo3Jv6ea36UwqMnENUPevMg4XxVsnxO_t8mjbXWnQ-voDMhuFhOdKPido0n3ou4CQOp4e",
+  "title": "Sello Pay: Платежи, переводы"
+ },
+ "MAROQAND": {
+  "as_title": "UPay - Платежи и переводы App",
+  "developer": "MAROQAND LLC",
+  "gp_released": "7-apr, 2016",
+  "icon": "https://play-lh.googleusercontent.com/7DCyYtHrOAt3VSgONRej7NE9V4ZR3hgOtNQfL9xhMt6UqAEA6jM4HdDj9d6tm9AKN7jLn_SNyXgInpbBXw_3",
+  "title": "UPay -Удобный платежный сервис"
+ },
+ "MAYASOFT": {
+  "developer": "MAYASOFT JSC",
+  "gp_released": "12-fev, 2021",
+  "icon": "https://play-lh.googleusercontent.com/vSXuQEkhTMhdOYIMynVj2cAe1nO43PtF1G7cATPjGHW4kWM363PEHv6s3F_sxSmKZ6GAr8ojXrDDZWmRRHUW",
+  "title": "MARTA Terminal"
+ },
+ "MIKROKREDITBANK": {
+  "as_title": "Mavrid App",
+  "developer": "АКБ \"Микрокредитбанк\"",
+  "gp_released": "11-apr, 2023",
+  "icon": "https://play-lh.googleusercontent.com/n-IZHb8nJcwYIihF_pQtIIbTrE5O6Jmda4RjMlTxvFid5MgKHl9RcfKsHAwQSR-sfcV93LJMKl6rWD2LBg0d",
+  "title": "MAVRID"
+ },
+ "MULTICARD PAYMENT": {
+  "as_title": "Rahmat: платежи и рассрочка App",
+  "developer": "Multicard Payment",
+  "gp_released": "22-sen, 2020",
+  "icon": "https://play-lh.googleusercontent.com/7oCfOEIPvpEuyG7L0Ws5WM8qytCtuxEe65BovGsAyEkNQwSaCd5aX3eHoK6r3I2EmQFRA95XDCpwOKRwBYhHP5Y",
+  "title": "Rahmat: платежи и рассрочка"
+ },
+ "MYBANK": {
+  "as_title": "mybank UZ App",
+  "developer": "Madad Invest Bank",
+  "gp_released": "28-may, 2025",
+  "icon": "https://play-lh.googleusercontent.com/g__eVaGMDsl_lIMEiNW78EOWrfuwM-iLhMEWms8vZNToiFdXERTOZooSaRlRuM60YSkmbTXMfyBkF9n-MbMW",
+  "title": "mybank UZ"
+ },
+ "NATIONAL PAY": {
+  "as_title": "MilliyPay - Денежные переводы App",
+  "developer": "Universalbank",
+  "gp_released": "28-mar, 2022",
+  "icon": "https://play-lh.googleusercontent.com/TP7wwBk90f620SdxNsj0YR11hW7aZG6kgEc7wQtwruDGfZ4aVyzzIR32LmC_r9ClSWTSmZpOyud97rFmGbjV",
+  "title": "MilliyPay - Денежные переводы"
+ },
+ "NEO INSURANCE": {
+  "as_title": "NEO Insurance App",
+  "developer": "NEO Insurance",
+  "gp_released": "24-noy, 2023",
+  "icon": "https://play-lh.googleusercontent.com/DriMmsS71zuG80mk3RdzCBSeUVkiqGK_zCRVv-j-Ogw_WGpDC96YKJsQxYH3iK4xktLVENnCrAOp6Ln-TynoKA",
+  "title": "NEO Mobile"
+ },
+ "NEVA": {
+  "as_title": "NEVA App"
+ },
+ "O'ZBEKINVEST": {
+  "as_title": "УЗБЕКИНВЕСТ App",
+  "developer": "Uzbekinvest",
+  "gp_released": "11-fev, 2022",
+  "icon": "https://play-lh.googleusercontent.com/wV3Btj_o2zb6MufAp2_U8O14ji2hPai_uvW8FM8yFEsuertc71c0alwTfQF6rydcKUUhGV07wkUH-ne7s876GQ",
+  "title": "UZBEKINVEST"
+ },
+ "O'ZMILLIYBANK": {
+  "as_title": "Milliy App",
+  "developer": "Национальный Банк ВЭД РУз",
+  "gp_released": "12-dek, 2017",
+  "icon": "https://play-lh.googleusercontent.com/3SqrCbk2Tyqqm5iehp9lCc3fPcOtJYSKGQ5Q5b9H5oGNAcR4Gyilkso-nqgQoVRb0buAItDVSXR5vHQtIu5cXg",
+  "title": "Milliy 2.0"
+ },
+ "O'ZSANOATQURILISHBANK": {
+  "as_title": "SQB Mobile App",
+  "developer": "O'ZBEKISTON SANOAT-QURILISH BANK, ATB",
+  "gp_released": "12-apr, 2020",
+  "icon": "https://play-lh.googleusercontent.com/EIMJATRH4-hzrTT5Vn07LDBj2psV_8oupBnqHWJ_zY7XKwNEmV7SToeyJcHV-595s1WQI8FJFyeX87aSpEoG",
+  "title": "SQB MOBILE"
+ },
+ "OCTOBANK": {
+  "as_title": "Octo-Mobile App",
+  "developer": "JSC \"Octobank\"",
+  "gp_released": "13-iyn, 2019",
+  "icon": "https://play-lh.googleusercontent.com/mqEte1zCnRdNp_xalpJzcO428WJSycgBquON-0YJa_aN_ghQZXdMJh9EV4v_KZgO9TsZxKQPHQNsNHIPPjTOsg",
+  "title": "Octo-Mobile"
+ },
+ "OLCHA": {
+  "as_title": "Olcha App",
+  "developer": "Olcha LLC",
+  "gp_released": "10-sen, 2021",
+  "icon": "https://play-lh.googleusercontent.com/TMJz1SglHkT3MVfZknEr0SaCHewChIM0-5krNJvuMHpBAkrd0HHSPuxfD0MaJ1d8b4xjZgE1VPVssVgoI3ke",
+  "title": "Olcha"
+ },
+ "OPEN BANK": {
+  "as_title": "OpenBank UZ - Onlayn bank App",
+  "developer": "АО \"Open Bank\"",
+  "gp_released": "5-apr, 2023",
+  "icon": "https://play-lh.googleusercontent.com/quK1vVTtlaz65u-apJqj1Y3JYidkc7xpHTqdRUjkrgkbI8UQN95iAXfPc6L8eaj01Q4DN6Bg_vFVJaF1QqkbGw",
+  "title": "Openbank UZ - Onlayn bank"
+ },
+ "ORIENT FINANS BANK": {
+  "as_title": "OFB App",
+  "developer": "ORIENT FINANS BANK (UZB)",
+  "gp_released": "30-noy, 2023",
+  "icon": "https://play-lh.googleusercontent.com/jSOq2vaGIe6ZAO31tIyVFLFxg7lPtj9hnfS2mJWoINsTgsZ1bQ5dNdFwoxFKCEAhdSsyAq91ynQCSn5uN2pE",
+  "title": "OFB"
+ },
+ "OZON": {
+  "as_title": "OZON: товары, одежда и обувь App",
+  "developer": "Internet Solutions LLC",
+  "gp_released": "28-dek, 2011",
+  "icon": "https://play-lh.googleusercontent.com/iZhyKvRs1otTwl4NyHzX_6GT3AUO6vBuvBQaf56VtZsDteoQ-ceNr5fwzYQjHxBISZtobnB1zVu1avuU41ParQ",
+  "title": "OZON: foydali xaridlar"
+ },
+ "PAY-WAY": {
+  "developer": "ООО  «Pay Way»",
+  "gp_released": "7-fev, 2022",
+  "icon": "https://play-lh.googleusercontent.com/pDJzTxg6fiZd0YnqPmIyI75CrzLLR2ntAbEsoOKonZmJQ5a--osPjbSq9mIiG3DgVY0dZtnDAzkbuh2kl7ZPNA",
+  "title": "PayWay удобные переводы по СНГ"
+ },
+ "PLUM TECHNOLOGIES": {
+  "as_title": "Plum Uz App",
+  "developer": "\"PLUM TECHNOLOGIES\" JSC",
+  "gp_released": "14-avg, 2019",
+  "icon": "https://play-lh.googleusercontent.com/f4p_A6gdJX2pSLRcGbKpL3xBo8HAqWGcW8II1elvRmoLIhzWcD1JaatOOkAlKWN2acI638tqwTwW-DW8NHpkFQ",
+  "title": "Plum"
+ },
+ "POYTAXTBANK": {
+  "as_title": "Poytaxt Mobile App",
+  "developer": "POYTAXT BANK AJ",
+  "gp_released": "22-iyl, 2025",
+  "icon": "https://play-lh.googleusercontent.com/JLdXQhsJuiO9uOi5jzPyOpBgEX6JfRqAhJn2_Nztn-1wh5MWZZ8jMPAaf19vMPBiKQKjs9ABIu-kp6chbLaF",
+  "title": "Poytaxt Mobile"
+ },
+ "SELLO": {
+  "as_title": "Sello Pay: Payments, Transfers App",
+  "developer": "Sello.uz",
+  "gp_released": "22-yan, 2022",
+  "icon": "https://play-lh.googleusercontent.com/4YmoYwYbierZi2Oxo3Jv6ea36UwqMnENUPevMg4XxVsnxO_t8mjbXWnQ-voDMhuFhOdKPido0n3ou4CQOp4e",
+  "title": "Sello Pay: Платежи, переводы"
+ },
+ "SMART MARKET": {
+  "as_title": "Smart-Market App",
+  "developer": "SMART MARKETPLACE LLC",
+  "gp_released": "8-fev, 2023",
+  "icon": "https://play-lh.googleusercontent.com/32lRTbc-Ha5gwh9gPBI1zPiGJXFDM3rJSX4FPZNSWEq4lx8DXT3MbdvKs4hvibZWzQFHk_WniYudeEwqTGj_",
+  "title": "Smart Market"
+ },
+ "SMART MARKETPLACE": {
+  "as_title": "Smart-Market App",
+  "developer": "SMART MARKETPLACE LLC",
+  "gp_released": "8-fev, 2023",
+  "icon": "https://play-lh.googleusercontent.com/32lRTbc-Ha5gwh9gPBI1zPiGJXFDM3rJSX4FPZNSWEq4lx8DXT3MbdvKs4hvibZWzQFHk_WniYudeEwqTGj_",
+  "title": "Smart Market"
+ },
+ "SOLUTIONS LAB": {
+  "as_title": "Uzum Nasiya: muddatli to'lov App",
+  "developer": "Uzum",
+  "gp_released": "4-okt, 2021",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZzIg86acnqs_yZx8eDOk3_RGzZOj-G3OTJYQbW18V3Qi4rWBjlz7PhpucLUsc12qwejhLSPOiNWC2uGqlFqOPu_ejz9eg",
+  "title": "Uzum Nasiya: muddatli to'lov"
+ },
+ "STOK MARKET": {
+  "as_title": "Stok Market: Internet do‘kon App",
+  "developer": "stok.uz",
+  "gp_released": "20-sen, 2022",
+  "icon": "https://play-lh.googleusercontent.com/y4vgXnfu4WNxkT5u3KBQE1KSs2cYY-kGlHyJA78g_GfcoNQ3CbgQLIqKnqQ5mLLghWcbdGrTYZpqBtY3Wz2afw",
+  "title": "STOK Market"
+ },
+ "TBC BANK": {
+  "as_title": "TBC Bank Uzbekistan App",
+  "developer": "TBC UZ",
+  "gp_released": "11-okt, 2020",
+  "icon": "https://play-lh.googleusercontent.com/KyzClf9-YkezPp5snt9LWCnh_aT7KTV4q6aQCgi1PCL2gXybBgn4WgescKoE08HM6rfTfikbOFUfwjLCBcDfH5A",
+  "title": "TBC Bank Uzbekistan"
+ },
+ "TEMU": {
+  "as_title": "Temu: Shop Like a Billionaire App",
+  "developer": "Temu",
+  "gp_released": "26-avg, 2022",
+  "icon": "https://play-lh.googleusercontent.com/opNFHpwXUxk8zAVzQbvBgEcBPmgYt0uX-p28VKDZ8nJNFPA7_JHx3PO3ski-GW_FW7gf3jrEP4OCKxTpP7Wv_w",
+  "title": "Temu: Shop Like a Billionaire"
+ },
+ "TENGE BANK": {
+  "as_title": "Tenge24: банк, финансы, кредит App",
+  "developer": "Tenge Bank DevTeam",
+  "gp_released": "9-fev, 2022",
+  "icon": "https://play-lh.googleusercontent.com/qILNfdbMP1XAiR-4iVXoD6uqO9gnAgz2LmUgVzZjD4rj6rNaXwjdHjNUx9v4NPyenyDolZ-w-mgztz-ATaqTHA",
+  "title": "Tenge24: банк, финансы, кредит"
+ },
+ "TEXNOMART": {
+  "as_title": "Texnomart App",
+  "developer": "Texnomart",
+  "gp_released": "18-fev, 2022",
+  "icon": "https://play-lh.googleusercontent.com/yTRL_WW-KQl0gu_TQ7GjHWOBHOo2GwZTuQFZXBwyeverPY9sebL_cGwxweBSchG6ACc4tK12cU-hY_8gOIRhOQ",
+  "title": "Texnomart: nasiyaga texnika"
+ },
+ "TEZPAY": {
+  "as_title": "TezPay - Денежные переводы App",
+  "developer": "Universalbank",
+  "gp_released": "12-okt, 2021",
+  "icon": "https://play-lh.googleusercontent.com/iq0edFZxEOPcZH59QSOwjcgbH33WIl-0Hz8aZLbaHyFCZ9hbEWOVrxyec_5z_AiTGpcRmkHbAVHz53qtp-cF9Q",
+  "title": "TezPay - Денежные переводы"
+ },
+ "TRASTBANK": {
+  "as_title": "Trastpay App",
+  "developer": "PJSB Trastbank",
+  "gp_released": "12-dek, 2022",
+  "icon": "https://play-lh.googleusercontent.com/tQWEuQ9qvq5G3HFqpqloGgHQZSlx8JFDv9BhZ7vlDjqaDDvyj2ILJZXQMz_NRmFDSSNhzwpiaW8ykqQjRB1ZWA",
+  "title": "Trastpay"
+ },
+ "TURONBANK": {
+  "as_title": "My Turon App",
+  "developer": "TURON BANK",
+  "gp_released": "17-sen, 2022",
+  "icon": "https://play-lh.googleusercontent.com/r5Y-EoaKBVoqXR7oN9jSc5FJSrwODfPviFIdY8fRKliC0PXZME7WG_d7Ye3q0rHaPVLWbqgr1GVhfTrqHwE4CQ",
+  "title": "MyTuron"
+ },
+ "UNIVERSAL BANK": {
+  "as_title": "Universalbank App",
+  "developer": "ATB Universalbank",
+  "gp_released": "21-may, 2024",
+  "icon": "https://play-lh.googleusercontent.com/PFjhEr2tuTyrrVexIgIppO5dAuLqb_zq0dBfTEtTN4RADh-N2TckievD-bukFpoIQ-9dXNi8FM8PikBrCsoJ",
+  "title": "Universalbank"
+ },
+ "UZPAYNET": {
+  "as_title": "Paynet – Денежные переводы App",
+  "developer": "PAYNET, AJ",
+  "gp_released": "29-yan, 2018",
+  "icon": "https://play-lh.googleusercontent.com/mCLXUMLMWSc43xLuW-qjhRqLHi8obWvU93b6wAl-afhBJq_nsUtdlBtBl9ICz66NYzPqpRweQs8mTw-s0idF7w",
+  "title": "Paynet – Денежные переводы"
+ },
+ "UZUM BANK": {
+  "as_title": "Uzum Bank onlayn: O'zbekiston App",
+  "developer": "Uzum",
+  "gp_released": "15-dek, 2019",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZGiRjkeVJZutB6RZnGrhlCgRyFi2FOLzzjpUPiuJjk8DbyNJ4boA1KQe0QGoM0P5rPOXKNdo_hFvzdWshQctlOP9wfHbZj",
+  "title": "Uzum Bank onlayn. O'zbekiston"
+ },
+ "UZUM MARKET": {
+  "as_title": "Uzum Market－Internet do‘kon UZ App",
+  "developer": "Uzum",
+  "gp_released": "23-avg, 2022",
+  "icon": "https://play-lh.googleusercontent.com/V0Cw_pbgLVc6mhmDGJyhsv_7jdPgCT3SAEvo2P8z2CuvmqFRNFbiEUiFXpG0GBdpM9v4e9z_3AkhZC52wHF9hg",
+  "title": "Uzum Market: Internet do‘kon"
+ },
+ "WILDBERRIES": {
+  "as_title": "WILDBERRIES App",
+  "developer": "Wildberries LLC",
+  "gp_released": "12-okt, 2012",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaHXcGPjlwOK9EamGFMGovWwiBwGouyjy9OJQoSAmJI8jYLzMT66YDtES9z1stNO3PbGyQkXk8i1qf21Rm__i_aHMVlEQ",
+  "title": "Wildberries"
+ },
+ "XALQ BANKI": {
+  "as_title": "xazna App",
+  "developer": "XAZNA",
+  "gp_released": "4-apr, 2023",
+  "icon": "https://play-lh.googleusercontent.com/yZk36OgLiHY2WRBEulQ58uVHeQhK3FxeEWAsV35dAKLF4uGpn0MwATKYlGqWiGKsaETvjcXuReC6SrSi-21m",
+  "title": "xazna"
+ },
+ "ZOODMALL": {
+  "as_title": "ZOOD: Buy Now, Pay Later App",
+  "developer": "OrientSwiss",
+  "gp_released": "13-apr, 2018",
+  "icon": "https://play-lh.googleusercontent.com/E0CcvpW46CnMbD-VrEN1IwBRvff2Oecx11x09n0IonN5VbaRJI1rfCQF64zK-belEYSD-hta2zYJYgsh_XJlBg",
+  "title": "ZOOD: Buy Now, Pay Later"
+ }
+}
