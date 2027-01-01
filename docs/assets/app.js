@@ -185,7 +185,7 @@
     $("tools").replaceChildren(
       D?.sanalar.length ? h("button", { type: "button", class: "main", onclick: exportExcel }, x.excel) : "",
       h("button", { type: "button", class: "square", title: x.print, "aria-label": x.print, onclick: () => print() }, glyph("print")),
-      h("button", { type: "button", "aria-expanded": String(!$("design").hidden), onclick: toggleDesign }, glyph("sliders"), h("span", {}, x.design)),
+      h("button", { type: "button", title: x.design, "aria-label": x.design, "aria-expanded": String(!$("design").hidden), onclick: toggleDesign }, glyph("sliders"), h("span", {}, x.design)),
       h("div", { class: "switch", role: "group", "aria-label": x.mode },
         [["light", "sun", x.day], ["dark", "moon", x.night]].map(([mode, id, text]) =>
           h("button", { type: "button", title: text, "aria-pressed": String(dark === (mode === "dark")), onclick: () => setDesign({ mode }) }, glyph(id), h("span", {}, text)))),
@@ -384,7 +384,7 @@
     for (const s of [...series].reverse()) { // yo'q ko'rsatkich (masalan, App Store'da yo'q ilova) chizilmaydi
       const pts = s.values.map((v, i) => v == null ? null : pt(i, k(v))).filter(Boolean);
       svg.append(h("svg:polygon", { points: pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: `var(${s.color})`, "fill-opacity": .13, stroke: `var(${s.color})`, "stroke-width": 2, "stroke-linejoin": "round" }),
-        pts.map(p => h("svg:circle", { cx: p[0], cy: p[1], r: 4, class: "dot", fill: `var(${s.color})` })));
+        ...pts.map(p => h("svg:circle", { cx: p[0], cy: p[1], r: 4, class: "dot", fill: `var(${s.color})` })));
     }
     hover(svg, () => [...axes.map((a, i) => h("div", { class: "radar-row" }, h("span", { class: "muted" }, a), series.map(s => h("b", { style: { color: `var(${s.color})` } }, nf(s.values[i], 1)))))]);
     return h("div", { class: "chart radar" }, svg, h("ul", { class: "keys" }, series.map(s => h("li", {}, h("i", { style: { background: `var(${s.color})` } }), s.name))));
