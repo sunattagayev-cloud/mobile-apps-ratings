@@ -5,25 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Mobil ilovalar reytingi</title>
+<meta name="description" content="Standard and Sensitive Ratings: bank, to'lov, marketpleys va sug'urta ilovalarining kunlik, haftalik, oylik va yillik reytingi">
+<link rel="icon" type="image/svg+xml" href="assets/belgi.svg">
 <link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem("reyting.mavzu");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var m=JSON.parse(localStorage.getItem("reyting.dizayn")||"{}").mode;if(m==="light"||m==="dark")document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
 <body>
 <header class="band">
   <div class="wrap band-top">
+    <a class="brand" id="brand" target="_blank" rel="noopener"><img class="logo" src="assets/logo.svg" alt="Standard and Sensitive Ratings" width="151" height="50"></a>
     <div class="heading">
       <h1 id="title"></h1>
       <p id="subtitle"></p>
     </div>
     <div class="tools" id="tools"></div>
   </div>
-  <nav class="wrap tabs" id="tabs"></nav>
+  <div class="wrap band-nav">
+    <nav class="tabs" id="tabs"></nav>
+    <p class="slogan" id="slogan"></p>
+  </div>
 </header>
 <div class="filters"><div class="wrap filters-row" id="filters"></div></div>
-<main class="wrap" id="main" aria-live="polite"></main>
-<footer class="wrap" id="footer"></footer>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap foot" id="footer"></div></footer>
 <dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+<aside id="design" class="design" hidden></aside>
 <div id="tip" role="tooltip" hidden></div>
+<script src="assets/matn.js"></script>
 <script src="assets/app.js"></script>
 <script src="data/umumiy.js"></script>
 </body>

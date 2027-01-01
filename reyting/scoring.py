@@ -18,17 +18,17 @@ from datetime import date
 
 STARS = (5, 4, 3, 2, 1)
 
-SCALE = [
-    ("AAA", "Ideal", "Превосходно"),
-    ("AA", "Namunali", "Отлично"),
-    ("A", "Deyarli namunali", "Почти отлично"),
-    ("BBB", "Juda yaxshi", "Очень хорошо"),
-    ("BB", "Yaxshiroq", "Лучше"),
-    ("B", "Yaxshi", "Хорошо"),
-    ("CCC", "Deyarli yaxshi", "Почти хорошо"),
-    ("CC", "Qoniqarli", "Удовлетворительно"),
-    ("C", "Deyarli qoniqarli", "Почти удовлетворительно"),
-    ("D", "Qoniqarsiz", "Неудовлетворительно"),
+SCALE = [  # belgi, o'zbekcha, ruscha, inglizcha
+    ("AAA", "Ideal", "Превосходно", "Ideal"),
+    ("AA", "Namunali", "Отлично", "Exemplary"),
+    ("A", "Deyarli namunali", "Почти отлично", "Almost exemplary"),
+    ("BBB", "Juda yaxshi", "Очень хорошо", "Very good"),
+    ("BB", "Yaxshiroq", "Лучше", "Better"),
+    ("B", "Yaxshi", "Хорошо", "Good"),
+    ("CCC", "Deyarli yaxshi", "Почти хорошо", "Almost good"),
+    ("CC", "Qoniqarli", "Удовлетворительно", "Satisfactory"),
+    ("C", "Deyarli qoniqarli", "Почти удовлетворительно", "Almost satisfactory"),
+    ("D", "Qoniqarsiz", "Неудовлетворительно", "Unsatisfactory"),
 ]
 
 

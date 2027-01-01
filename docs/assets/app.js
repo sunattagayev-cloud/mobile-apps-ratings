@@ -11,62 +11,15 @@
     umumiy(data) { D = data; start(); },
   };
 
-  /* ───────── Matnlar ───────── */
-  const T = {
-    uz: {
-      title: "Mobil ilovalar reytingi", tabs: { reyting: "Reyting", dinamika: "Dinamika", holat: "Ma'lumot holati", metodika: "Metodika" },
-      per: { kun: "Kunlik", hafta: "Haftalik", oy: "Oylik", yil: "Yillik" },
-      sub: (d, p, open) => `${d} holatiga ${p.toLowerCase()} reyting${open ? ", davr hali yakunlanmagan" : ""}`,
-      months: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
-      days: ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"],
-      month: (m, y) => `${y}-yil ${m}`, year: y => `${y}-yil`, open: "joriy",
-      theme: "Mavzu", excel: "Excelga yuklash", print: "Chop etish", search: "Tashkilot yoki ilova", prev: "Oldingi davr", next: "Keyingi davr", period: "Davr", sector: "Sektor",
-      ladder: "Shkala bo'yicha joylashuv", ladderLead: "Har bir belgi bitta ilova. Ustiga bosilsa, ball qanday shakllangani ochiladi.",
-      leader: "Yetakchi", average: "O'rtacha ball", riser: "Eng ko'p ko'tarilgan", faller: "Eng ko'p tushgan", places: n => `${n} o'ringa`, points: "ball", rated: n => `${n} ta ilova baholandi`,
-      noPrev: "Oldingi davr ma'lumoti yo'q", noMove: "O'zgarish yo'q",
-      cols: { r: "O'rin", mv: "+/−", n: "Tashkilot", g: "Reyting", f: "Yakuniy ball", gp: "Google Play", as: "App Store", u: "Faollik", cnt: "Baholar soni", inst: "Yuklashlar" },
-      unrated: n => `Reytingga kirmagan ilovalar: ${n} ta`, st: { topilmadi: "do'konda topilmadi", baho_yoq: "baho yo'q", xato: "yig'ilmadi", havola_yoq: "havola yo'q" },
-      stale: d => `${d} holatiga`, newIn: "yangi", none: "Mos ilova topilmadi", noneHint: "Qidiruv matnini o'zgartiring yoki boshqa sektorni tanlang.",
-      close: "Yopish", place: (r, n) => `${n} ta ilova ichida ${r}-o'rin`, how: "Ball qanday shakllandi", act: "Foydalanuvchilar faolligi", trend: "Yakuniy ball dinamikasi",
-      vert: "Vertikal ball", horiz: "Gorizontal ball", avg: "O'rtacha baho", ratings: "Jami baholar", installs: "Yuklashlar", version: "Versiya", updated: "Yangilangan", openStore: "Do'konda ochish", notIn: "Bu do'konda baholangan ilova yo'q.",
-      aAge: "Ilova yoshi", aInst: "Kunlik yuklashlar", aRate: "Kunlik baholar", aShare: "Baholar salmog'i", daysN: n => `${n} kun`, perDay: n => `kuniga ${n}`,
-      dynLead: "Beshtagacha ilovani tanlab, ularning ballari yoki o'rinlarini davrlar bo'yicha solishtiring.", add: "Ilova qo'shish", remove: "Olib tashlash", mScore: "Yakuniy ball", mRank: "O'rin", few: "Dinamika uchun kamida ikki davr kerak", fewHint: "Har kungi yig'ishdan keyin chiziqlar o'zi to'lib boradi.", table: "Jadval ko'rinishi",
-      hLast: "Oxirgi yig'ish", hNever: "Avtomatik yig'ish hali ishlamagan", hLog: "Yig'ish jurnali", hWarn: "E'tibor talab qiladi", hOk: "Muammo topilmadi.", hDays: "Saqlangan kunlar", hCols: ["Hisobot kuni", "Tugadi", "Google Play", "App Store", "Yig'ilmaganlar"], hStale: "Eskirgan ma'lumot bilan hisoblanganlar", hStaleLead: "Shu kuni yig'ilmagan, shuning uchun oxirgi muvaffaqiyatli qiymat ishlatilgan.", hTotal: (n, a, b) => `${n} kun: ${a} – ${b}`,
-      foot: "Ma'lumot manbalari: Google Play va App Store ochiq sahifalari.", loading: "Yuklanmoqda", failDay: "Kun ma'lumoti ochilmadi", failHint: "Sahifani yangilang yoki python -m reyting build buyrug'ini ishga tushiring.",
-      emptyAll: "Hali ma'lumot yo'q", emptyHint: "Birinchi yig'ishdan keyin reyting shu yerda paydo bo'ladi: python -m reyting collect, so'ng python -m reyting build.",
-    },
-    ru: {
-      title: "Рейтинг мобильных приложений", tabs: { reyting: "Рейтинг", dinamika: "Динамика", holat: "Состояние данных", metodika: "Методика" },
-      per: { kun: "Дневной", hafta: "Недельный", oy: "Месячный", yil: "Годовой" },
-      sub: (d, p, open) => `${p} рейтинг по состоянию на ${d}${open ? ", период ещё не завершён" : ""}`,
-      months: ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"],
-      days: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
-      month: (m, y) => `${m} ${y}`, year: y => `${y} год`, open: "текущий",
-      theme: "Тема", excel: "Скачать Excel", print: "Печать", search: "Организация или приложение", prev: "Предыдущий период", next: "Следующий период", period: "Период", sector: "Сектор",
-      ladder: "Положение на шкале", ladderLead: "Каждая отметка — одно приложение. Нажмите, чтобы увидеть, из чего сложился балл.",
-      leader: "Лидер", average: "Средний балл", riser: "Самый большой рост", faller: "Самое большое падение", places: n => `на ${n} мест`, points: "балла", rated: n => `оценено приложений: ${n}`,
-      noPrev: "Нет данных за прошлый период", noMove: "Без изменений",
-      cols: { r: "Место", mv: "+/−", n: "Организация", g: "Рейтинг", f: "Итоговый балл", gp: "Google Play", as: "App Store", u: "Активность", cnt: "Число оценок", inst: "Загрузки" },
-      unrated: n => `Не вошли в рейтинг: ${n}`, st: { topilmadi: "не найдено в магазине", baho_yoq: "нет оценок", xato: "не собрано", havola_yoq: "нет ссылки" },
-      stale: d => `на ${d}`, newIn: "новое", none: "Ничего не найдено", noneHint: "Измените запрос или выберите другой сектор.",
-      close: "Закрыть", place: (r, n) => `${r} место из ${n}`, how: "Из чего сложился балл", act: "Активность пользователей", trend: "Динамика итогового балла",
-      vert: "Вертикальный балл", horiz: "Горизонтальный балл", avg: "Средняя оценка", ratings: "Всего оценок", installs: "Загрузки", version: "Версия", updated: "Обновлено", openStore: "Открыть в магазине", notIn: "В этом магазине нет оценённого приложения.",
-      aAge: "Возраст приложения", aInst: "Загрузок в день", aRate: "Оценок в день", aShare: "Доля оценок", daysN: n => `${n} дн.`, perDay: n => `${n} в день`,
-      dynLead: "Выберите до пяти приложений и сравните их баллы или места по периодам.", add: "Добавить приложение", remove: "Убрать", mScore: "Итоговый балл", mRank: "Место", few: "Для динамики нужно минимум два периода", fewHint: "Линии будут заполняться после каждого ежедневного сбора.", table: "Показать таблицей",
-      hLast: "Последний сбор", hNever: "Автоматический сбор ещё не запускался", hLog: "Журнал сбора", hWarn: "Требует внимания", hOk: "Проблем не найдено.", hDays: "Сохранённые дни", hCols: ["Отчётный день", "Завершён", "Google Play", "App Store", "Не собрано"], hStale: "Рассчитаны по прежним данным", hStaleLead: "В этот день данные не собраны, взято последнее успешное значение.", hTotal: (n, a, b) => `${n} дн.: ${a} – ${b}`,
-      foot: "Источники: открытые страницы Google Play и App Store.", loading: "Загрузка", failDay: "Не удалось открыть данные за день", failHint: "Обновите страницу или выполните python -m reyting build.",
-      emptyAll: "Данных пока нет", emptyHint: "Рейтинг появится после первого сбора: python -m reyting collect, затем python -m reyting build.",
-    },
-  };
-
   /* ───────── Yordamchilar ───────── */
   const $ = id => document.getElementById(id);
   const store = {
     get(k) { try { return localStorage.getItem("reyting." + k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem("reyting." + k, v); } catch { /* saqlash imkoni yo'q */ } },
   };
-  const S = { til: store.get("til") || "uz", tab: "reyting", per: "kun", key: null, sek: null, q: "", sort: ["r", 1], picks: {}, metric: "f" };
-  const t = () => T[S.til];
+  const TILLAR = Object.keys(MATN);
+  const S = { til: TILLAR.includes(store.get("til")) ? store.get("til") : "uz", tab: "reyting", per: "kun", key: null, sek: null, q: "", sort: ["r", 1], picks: {}, metric: "f" };
+  const t = () => MATN[S.til];
   const SVG = "http://www.w3.org/2000/svg";
 
   // Matnlar faqat textContent orqali qo'yiladi: ilova nomlari tashqi manbadan keladi
@@ -83,9 +36,18 @@
     el.append(...kids.flat(9).filter(x => x != null && x !== false).map(x => x instanceof Node ? x : String(x)));
     return el;
   }
-  const nf = (x, d = 0) => x == null ? "–" : new Intl.NumberFormat("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
-  const short = x => x == null ? "–" : x >= 1e9 ? nf(x / 1e9, 1) + (S.til === "ru" ? " млрд" : " mlrd") : x >= 1e6 ? nf(x / 1e6, 1) + (S.til === "ru" ? " млн" : " mln") : x >= 1e4 ? nf(x / 1e3, 0) + (S.til === "ru" ? " тыс." : " ming") : nf(x);
-  const dm = iso => iso ? iso.split("-").reverse().join(".") : "–";
+  const nf = (x, d = 0) => x == null ? "–" : new Intl.NumberFormat(t().locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
+  const short = x => {
+    if (x == null) return "–";
+    const [k, m, b] = t().big, gap = S.til === "en" ? "" : " ";
+    return x >= 1e9 ? nf(x / 1e9, 1) + gap + b : x >= 1e6 ? nf(x / 1e6, 1) + gap + m : x >= 1e4 ? nf(x / 1e3, 0) + gap + k : nf(x);
+  };
+  // Sana: 31.12.2026, inglizchada 31 Dec 2026
+  const dm = (iso, year = true) => {
+    if (!iso) return "–";
+    const [y, m, d] = iso.split("-");
+    return S.til === "en" ? `${+d} ${t().months[m - 1].slice(0, 3)}${year ? ` ${y}` : ""}` : `${d}.${m}${year ? `.${y}` : ""}`;
+  };
   const utc = iso => new Date(iso + "T00:00:00Z");
   const iso = d => d.toISOString().slice(0, 10);
   const plus = (d, n) => { const x = utc(d); x.setUTCDate(x.getUTCDate() + n); return iso(x); };
@@ -106,23 +68,24 @@
 
   /* ───────── Davrlar ───────── */
   const PER = {
-    kun: { key: d => d, end: k => k, label: k => `${dm(k)}, ${t().days[utc(k).getUTCDay()]}` },
+    kun: { key: d => d, end: k => k, label: k => `${dm(k)}, ${t().days[utc(k).getUTCDay()]}`, tick: k => dm(k, false) },
     hafta: {
       key: d => plus(d, -((utc(d).getUTCDay() + 6) % 7)), end: k => plus(k, 6),
-      label: k => `${dm(k).slice(0, k.slice(0, 4) === plus(k, 6).slice(0, 4) ? 5 : 10)} – ${dm(plus(k, 6))}`,
+      label: k => `${dm(k, k.slice(0, 4) !== plus(k, 6).slice(0, 4))} – ${dm(plus(k, 6))}`, tick: k => dm(k, false),
     },
     oy: {
       key: d => d.slice(0, 7), end: k => { const [y, m] = k.split("-").map(Number); return iso(new Date(Date.UTC(y, m, 0))); },
-      label: k => t().month(t().months[+k.slice(5) - 1], k.slice(0, 4)),
+      label: k => t().month(t().months[+k.slice(5) - 1], k.slice(0, 4)), tick: k => `${k.slice(5)}.${k.slice(0, 4)}`,
     },
-    yil: { key: d => d.slice(0, 4), end: k => `${k}-12-31`, label: k => t().year(k) },
+    yil: { key: d => d.slice(0, 4), end: k => `${k}-12-31`, label: k => t().year(k), tick: k => k },
   };
-  /** Davrlar ro'yxati: reyting har doim davr ichidagi OXIRGI yig'ilgan sanaga olinadi. */
+  /** Davrlar ro'yxati: reyting har doim davr ichidagi OXIRGI yig'ilgan sanaga olinadi.
+      Avval e'lon qilingan oylik natijalar ("nashr") faqat oylik va yillik reytingda ko'rinadi. */
   function periods(per = S.per) {
-    const map = new Map();
-    for (const d of D.sanalar) map.set(PER[per].key(d), d);
+    const map = new Map(), names = sectorApps(), monthly = per === "oy" || per === "yil";
+    D.sanalar.forEach((d, i) => { if ((monthly || D.manbalar[i] !== "nashr") && names.some(n => D.ballar[n][i] != null)) map.set(PER[per].key(d), d); });
     const last = D.sanalar.at(-1);
-    return [...map].map(([key, asof]) => ({ key, asof, label: PER[per].label(key), open: PER[per].end(key) > last }));
+    return [...map].map(([key, asof]) => ({ key, asof, label: PER[per].label(key), tick: PER[per].tick(key), open: PER[per].end(key) > last }));
   }
 
   function loadDay(date) {
@@ -137,7 +100,7 @@
   /* ───────── Holat va manzil ───────── */
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
-    if (T.uz.tabs[p.get("bolim")]) S.tab = p.get("bolim");
+    if (MATN.uz.tabs[p.get("bolim")]) S.tab = p.get("bolim");
     if (PER[p.get("davr")]) S.per = p.get("davr");
     if (D.sektorlar.some(s => s.id === p.get("sektor"))) S.sek = p.get("sektor");
     S.key = p.get("sana") || S.key;
@@ -163,20 +126,23 @@
   async function render() {
     const me = ++turn, x = t(), main = $("main");
     document.documentElement.lang = S.til;
-    document.title = x.title;
+    document.title = `${x.title} – ${AGENTLIK.nom}`;
     $("title").textContent = x.title;
+    $("brand").href = AGENTLIK.sayt;
     drawTools();
     $("tabs").replaceChildren(...Object.entries(x.tabs).map(([id, text]) =>
       h("button", { type: "button", role: "tab", "aria-selected": String(S.tab === id), onclick: () => { S.tab = id; render(); } }, text)));
     $("tabs").setAttribute("role", "tablist");
-    $("footer").textContent = `${x.foot}${D?.yangilangan ? ` ${x.hLast}: ${D.yangilangan}.` : ""}`;
+    drawFooter();
+    nextSlogan(true);
+    if (!$("design").hidden) drawDesign();
 
-    if (!D?.sanalar.length) {
+    const list = D?.sanalar.length ? periods() : [];
+    if (!list.length) {
       $("subtitle").textContent = ""; $("filters").replaceChildren();
       main.replaceChildren(h("div", { class: "panel empty" }, h("b", {}, x.emptyAll), x.emptyHint));
       return;
     }
-    const list = periods();
     let i = list.findIndex(p => p.key === S.key);
     if (i < 0) i = list.length - 1;
     const cur = list[i], prev = list[i - 1] || null;
@@ -184,9 +150,9 @@
     writeHash();
     $("subtitle").textContent = x.sub(dm(cur.asof), x.per[S.per], cur.open);
     drawFilters(list, i);
-
     $("filters").parentElement.hidden = S.tab === "metodika";
     if (S.tab === "metodika") { $("subtitle").textContent = ""; return main.replaceChildren(...viewMethod()); }
+
     main.classList.add("busy");
     let day, before;
     try {
@@ -198,43 +164,160 @@
     if (me !== turn) return;
     main.classList.remove("busy");
     const view = { reyting: viewRating, dinamika: viewTrend, holat: viewHealth }[S.tab];
-    main.replaceChildren(...view({ cur, prev, day, before, list }).filter(Boolean));
+    main.replaceChildren(...view({ cur, prev, day, before, list, i }).filter(Boolean));
     const strip = main.querySelector(".ladder-scroll"); // kichik ekranda yuqori ballar tomoni ko'rinsin
     if (strip) strip.scrollLeft = strip.scrollWidth;
   }
 
+  /* Oddiy chiziqli belgilar (24×24) */
+  const GLYPH = {
+    sun: "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8",
+    moon: "M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2",
+    sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
+    print: "M7 9V3.5h10V9M7 17H4V9h16v8h-3M7 14h10v6.5H7z",
+    plane: "M21 4 3 11l6 2.2M21 4l-3.2 15.5L9 13.2M21 4 9 13.2V19l3.2-3.4",
+    globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3.3 9.5h17.4M3.3 14.5h17.4M12 3c-5 5.6-5 12.4 0 18 5-5.6 5-12.4 0-18",
+  };
+  const glyph = id => h("svg:svg", { viewBox: "0 0 24 24", class: "glyph", "aria-hidden": "true" }, h("svg:path", { d: GLYPH[id] }));
+
   function drawTools() {
-    const x = t(), dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+    const x = t(), dark = isDark();
     $("tools").replaceChildren(
       D?.sanalar.length ? h("button", { type: "button", class: "main", onclick: exportExcel }, x.excel) : "",
-      h("button", { type: "button", onclick: () => print() }, x.print),
-      h("button", { type: "button", onclick: () => { const v = dark ? "light" : "dark"; document.documentElement.dataset.theme = v; store.set("mavzu", v); drawTools(); } }, x.theme),
-      h("button", { type: "button", lang: S.til === "uz" ? "ru" : "uz", onclick: () => { S.til = S.til === "uz" ? "ru" : "uz"; store.set("til", S.til); render(); } }, S.til === "uz" ? "Русский" : "O'zbekcha"),
+      h("button", { type: "button", class: "square", title: x.print, "aria-label": x.print, onclick: () => print() }, glyph("print")),
+      h("button", { type: "button", "aria-expanded": String(!$("design").hidden), onclick: toggleDesign }, glyph("sliders"), h("span", {}, x.design)),
+      h("div", { class: "switch", role: "group", "aria-label": x.mode },
+        [["light", "sun", x.day], ["dark", "moon", x.night]].map(([mode, id, text]) =>
+          h("button", { type: "button", title: text, "aria-pressed": String(dark === (mode === "dark")), onclick: () => setDesign({ mode }) }, glyph(id), h("span", {}, text)))),
+      h("div", { class: "switch", role: "group", "aria-label": x.lang }, TILLAR.map(l =>
+        h("button", { type: "button", lang: l, "aria-pressed": String(S.til === l), onclick: () => { S.til = l; store.set("til", l); render(); } }, l.toUpperCase()))),
     );
   }
 
+  const links = () => [["telegram", "plane", "Telegram"], ["sayt", "globe", t().web]].map(([k, g, text]) =>
+    h("a", { class: "link-btn", href: AGENTLIK[k], target: "_blank", rel: "noopener" }, glyph(g), text));
+
+  function drawFooter() {
+    const x = t(), year = Math.max(AGENTLIK.yil, +(D?.sanalar.at(-1) || "0").slice(0, 4));
+    $("footer").replaceChildren(
+      h("img", { class: "logo", src: "assets/logo.svg", alt: AGENTLIK.nom, width: 151, height: 50 }),
+      h("div", { class: "foot-text" }, h("p", { class: "disclaimer" }, x.disclaimer), h("p", {}, `${x.foot}${D?.yangilangan ? ` ${x.hLast}: ${dm(D.yangilangan.slice(0, 10))}, ${D.yangilangan.slice(11)}.` : ""}`), h("p", { class: "copy" }, `© ${year} ${AGENTLIK.nom}`)),
+      h("div", { class: "foot-links" }, links()));
+  }
+
+  /* ───────── Almashib turadigan sloganlar ───────── */
+  let sloganAt = 0, sloganHold = false;
+  function nextSlogan(keep) {
+    const el = $("slogan"), list = SLOGANLAR[S.til] || [];
+    el.hidden = Z.hide.includes("slogan") || !list.length;
+    if (el.hidden) return;
+    if (keep) { el.textContent = list[sloganAt % list.length]; return; }
+    el.classList.add("out");
+    setTimeout(() => { sloganAt++; el.textContent = (SLOGANLAR[S.til] || [])[sloganAt % list.length]; el.classList.remove("out"); }, 450);
+  }
+  $("slogan").addEventListener("pointerenter", () => { sloganHold = true; }); // o'qib olish uchun to'xtaydi
+  $("slogan").addEventListener("pointerleave", () => { sloganHold = false; });
+  setInterval(() => { if (!sloganHold && !document.hidden) nextSlogan(); }, 5000);
+
+  /* ───────── Dizayn sozlamalari ───────── */
+  const RANGLAR = ["#1d71b8", "#0b8a94", "#1f8a4c", "#6a4cc4", "#a8324a", "#c25a12", "#4a5563"];
+  const ASL = { mode: "auto", color: RANGLAR[0], head: "color", font: 0, size: 100, dense: false, round: 4, hide: [] };
+  const SHRIFTLAR = [null, ['system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'], ['Georgia,"Times New Roman",serif', 'Georgia,"Times New Roman",serif']];
+  let Z = { ...ASL };
+  try { Z = { ...ASL, ...JSON.parse(store.get("dizayn") || "{}") }; } catch { /* buzilgan yozuv — asl holat */ }
+  if (!Array.isArray(Z.hide) || !/^#[0-9a-f]{6}$/i.test(Z.color)) Z = { ...ASL };
+
+  const isDark = () => Z.mode === "dark" || (Z.mode === "auto" && matchMedia("(prefers-color-scheme:dark)").matches);
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const mix = (a, b, k) => "#" + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * k).toString(16).padStart(2, "0")).join("");
+  const lum = c => { const [r, g, b] = rgb(c).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  /** Tanlangan rang qanday bo'lishidan qat'i nazar, yozuv o'qiladigan darajagacha to'qlashtiriladi yoki ochartiriladi. */
+  const readable = (c, bg, need, to) => { let k = 0; while (contrast(mix(c, to, k), bg) < need && k < 1) k += .02; return mix(c, to, Math.min(k, 1)); };
+
+  function applyDesign() {
+    const r = document.documentElement, band = readable(Z.color, "#ffffff", 8.2, "#04101f");
+    if (Z.mode === "auto") delete r.dataset.theme; else r.dataset.theme = Z.mode;
+    r.dataset.head = Z.head;
+    r.dataset.dense = String(Z.dense);
+    const vars = {
+      "--accent-l": readable(Z.color, "#ffffff", 4.6, "#000000"), "--accent-d": readable(Z.color, "#16202c", 6, "#ffffff"),
+      "--band-l": band, "--band-d": mix(band, "#08111d", .45), "--r": `${Z.round}px`, "--zoom": Z.size / 100,
+      "--cond": SHRIFTLAR[Z.font]?.[0], "--body": SHRIFTLAR[Z.font]?.[1],
+    };
+    for (const [k, v] of Object.entries(vars)) v == null ? r.style.removeProperty(k) : r.style.setProperty(k, v);
+  }
+  function setDesign(change, full) {
+    Z = { ...Z, ...change };
+    store.set("dizayn", JSON.stringify(Z));
+    applyDesign();
+    if (full) render(); else { drawTools(); if (!$("design").hidden) drawDesign(); fitFilters(); }
+  }
+  function toggleDesign() {
+    const box = $("design");
+    box.hidden = !box.hidden;
+    if (!box.hidden) { drawDesign(); box.querySelector("button")?.focus(); }
+    drawTools();
+  }
+  function drawDesign() {
+    const x = t(), d = x.dz, box = $("design"), focus = document.activeElement?.dataset?.k;
+    const block = (title, ...kids) => h("section", {}, h("h3", {}, title), kids);
+    const range = (k, min, max, step, unit) => h("label", { class: "range" }, h("input", { type: "range", min, max, step, value: Z[k], "data-k": k, "aria-label": k === "size" ? d.size : d.round, oninput: e => setDesign({ [k]: +e.target.value }) }), h("output", {}, Z[k] + unit));
+    box.setAttribute("aria-label", x.design);
+    box.replaceChildren(
+      h("div", { class: "design-head" }, h("h2", {}, x.design), h("button", { type: "button", onclick: toggleDesign }, x.close)),
+      block(d.mode, seg([["light", x.day], ["dark", x.night], ["auto", d.auto]], Z.mode, mode => setDesign({ mode }), d.mode)),
+      block(d.color, h("div", { class: "swatches" }, RANGLAR.map((c, i) => h("button", { type: "button", title: d.colors[i], "aria-label": d.colors[i], "aria-pressed": String(c === Z.color), style: { background: c }, onclick: () => setDesign({ color: c }) }))),
+        h("label", { class: "custom" }, h("input", { type: "color", value: Z.color, "data-k": "color", oninput: e => setDesign({ color: e.target.value }) }), d.custom)),
+      block(d.head, seg([["color", d.headColor], ["light", d.headLight]], Z.head, head => setDesign({ head }), d.head)),
+      block(d.font, seg(d.fonts.map((f, i) => [i, f]), Z.font, font => setDesign({ font }), d.font)),
+      block(d.size, range("size", 85, 125, 5, "%")),
+      block(d.dens, seg([[false, d.airy], [true, d.dense]], Z.dense, dense => setDesign({ dense }), d.dens)),
+      block(d.round, range("round", 0, 20, 2, " px")),
+      block(d.parts, Object.entries(d.partNames).map(([id, text]) => h("label", { class: "check" }, h("input", { type: "checkbox", checked: !Z.hide.includes(id), onchange: e => setDesign({ hide: e.target.checked ? Z.hide.filter(v => v !== id) : [...Z.hide, id] }, true) }), text))),
+      h("button", { type: "button", class: "reset", onclick: () => setDesign({ ...ASL, hide: [] }, true) }, d.reset), h("p", { class: "muted" }, d.note));
+    if (focus) box.querySelector(`[data-k="${focus}"]`)?.focus(); // surgich qayta chizilganda qo'ldan chiqib ketmasin
+  }
+  applyDesign();
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change", drawTools);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("design").hidden) toggleDesign(); });
+
+  /* ───────── Filtrlar: har doim bitta qatorda ───────── */
+  /** Joy yetsa tugmalar, yetmasa ochiladigan ro'yxat ko'rinishida chiqadi. */
+  const choice = (cls, items, cur, pick, label) => h("div", { class: `choice ${cls}` }, seg(items, cur, pick, label),
+    h("select", { "aria-label": label, onchange: e => pick(e.target.value) }, items.map(([id, text]) => h("option", { value: id, selected: id === cur }, text))));
+
   function drawFilters(list, i) {
     const x = t(), box = $("filters");
-    const typing = document.activeElement?.classList.contains("search");
-    if (typing) return; // qidiruvda kursor yo'qolmasligi uchun
+    if (document.activeElement?.classList.contains("search") && box.contains(document.activeElement)) return; // qidiruvda kursor yo'qolmasligi uchun
     const go = k => { S.key = k; render(); };
     box.replaceChildren(
-      seg(Object.entries(x.per), S.per, id => { const asof = list[i].asof; S.per = id; S.key = PER[id].key(asof); render(); }, x.period),
+      choice("c-per", Object.entries(x.per), S.per, id => { const asof = list[i].asof; S.per = id; S.key = PER[id].key(asof); render(); }, x.period),
       h("div", { class: "stepper" },
         h("button", { type: "button", "aria-label": x.prev, title: x.prev, disabled: i === 0, onclick: () => go(list[i - 1].key) }, "‹"),
         h("select", { "aria-label": x.period, onchange: e => go(e.target.value) },
           [...list].reverse().map(p => h("option", { value: p.key, selected: p.key === list[i].key }, p.label + (p.open ? ` (${x.open})` : "")))),
         h("button", { type: "button", "aria-label": x.next, title: x.next, disabled: i === list.length - 1, onclick: () => go(list[i + 1].key) }, "›")),
-      seg(D.sektorlar.map(s => [s.id, s[S.til]]), S.sek, id => { S.sek = id; render(); }, x.sector),
+      choice("c-sek", D.sektorlar.map(s => [s.id, s[S.til]]), S.sek, id => { S.sek = id; render(); }, x.sector),
       S.tab === "reyting" ? h("input", { class: "search", type: "search", value: S.q, placeholder: x.search, "aria-label": x.search, oninput: e => { S.q = e.target.value; render(); } }) : "",
     );
+    fitFilters();
   }
+  function fitFilters() {
+    const box = $("filters");
+    for (const level of [0, 1, 2, 3]) { // 3 — telefon: ikki ustunli to'r
+      box.dataset.fit = level;
+      if (box.scrollWidth <= box.clientWidth) break;
+    }
+  }
+  new ResizeObserver(fitFilters).observe($("filters").parentElement);
+  document.fonts?.ready.then(fitFilters);
 
   /* ───────── Reyting ───────── */
   const count = r => (r?.gp?.n || 0) + (r?.as?.n || 0);
 
   function rowsFor(day, before, prev) {
-    const same = before?.manba === day.manba;
+    const same = !!before && (before.manba === "yigish") === (day.manba === "yigish");
     return sectorApps().filter(n => day.ilovalar[n]).map(n => {
       const r = day.ilovalar[n], b = before?.ilovalar[n];
       return {
@@ -253,15 +336,58 @@
     row.mv > 0 ? h("span", { class: "up" }, `▲ ${row.mv}`) : row.mv < 0 ? h("span", { class: "down" }, `▼ ${-row.mv}`) : h("span", { class: "muted" }, "=");
   const delta = v => v == null || v === 0 ? "" : h("span", { class: "sub muted num" }, `${v > 0 ? "+" : "−"}${short(Math.abs(v))}`);
 
-  function viewRating({ cur, prev, day, before }) {
+  function viewRating({ cur, prev, day, before, list, i }) {
     const x = t(), rows = rowsFor(day, before, prev), shown = rows.filter(match);
     const missing = sectorApps().filter(n => day.yoq[n]);
     return [
-      h("section", { class: "panel ladder" }, h("h2", {}, x.ladder), h("p", { class: "lead" }, x.ladderLead), h("div", { class: "ladder-scroll" }, ladder(rows, cur)), facts(rows)),
+      Z.hide.includes("shkala") ? null : h("section", { class: "panel ladder" }, h("h2", {}, x.ladder), h("p", { class: "lead" }, x.ladderLead), h("div", { class: "ladder-scroll" }, ladder(rows, cur)), Z.hide.includes("xulosa") ? null : facts(rows)),
+      Z.hide.includes("shkala") && !Z.hide.includes("xulosa") ? h("section", { class: "panel only-facts" }, facts(rows)) : null,
+      Z.hide.includes("bozor") ? null : market(day, rows, list.slice(Math.max(0, i - 11), i + 1)),
       shown.length ? h("div", { class: "table-wrap" }, rankTable(shown, cur)) : h("div", { class: "panel empty" }, h("b", {}, x.none), x.noneHint),
       missing.length ? h("details", { class: "unrated" }, h("summary", {}, x.unrated(missing.length)),
         h("ul", {}, missing.map(n => h("li", {}, `${n}: Google Play – ${x.st[day.yoq[n][0]] || day.yoq[n][0]}, App Store – ${x.st[day.yoq[n][1]] || day.yoq[n][1]}`)))) : null,
     ];
+  }
+
+  /* ───────── Bozor tahlili ───────── */
+  const mean = xs => { const v = xs.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const profile = r => [r.gp?.v, r.gp?.h, r.u.s, r.as?.h, r.as?.v];
+  const sectorProfile = day => { const all = sectorApps().map(n => day.ilovalar[n]).filter(Boolean).map(profile); return [0, 1, 2, 3, 4].map(i => mean(all.map(p => p[i]))); };
+
+  function market(day, rows, recent) {
+    const x = t(), names = sectorApps(), at = p => D.sanalar.indexOf(p.asof);
+    const averages = recent.map(p => mean(names.map(n => D.ballar[n][at(p)])));
+    const bars = [["Google Play", mean(rows.map(r => r.gp))], ["App Store", mean(rows.map(r => r.as))], [x.cols.u, mean(rows.map(r => r.u))]];
+    return h("div", { class: "market" },
+      h("section", { class: "panel" }, h("h3", {}, x.mTrend), h("p", { class: "lead" }, x.mTrendLead(recent.length)),
+        recent.length < 2 ? h("div", { class: "empty" }, h("b", {}, x.few), x.fewHint)
+          : lineChart([{ name: x.sectorAvg, color: "--accent", values: averages }], recent, { height: 372, width: 560, digits: 2 })),
+      h("section", { class: "panel" }, h("h3", {}, x.mRadar),
+        radar([{ name: x.sectorAvg, color: "--accent", values: sectorProfile(day) }, rows[0] && { name: rows[0].n, color: "--s2", values: profile(rows[0].d) }].filter(Boolean)),
+        h("div", { class: "avg-bars" }, bars.filter(b => b[1] != null).map(([name, v]) => [h("span", {}, name), h("div", { class: "track" }, h("i", { style: { width: v + "%" } })), h("b", { class: "num" }, nf(v, 1))]))),
+      h("section", { class: "agency" }, h("img", { class: "logo", src: "assets/logo.svg", alt: AGENTLIK.nom, width: 181, height: 60 }), h("p", { class: "agency-note" }, x.disclaimer), h("p", {}, x.contact), h("div", { class: "agency-links" }, links())));
+  }
+
+  /** Besh o'qli diagramma: shakl qanchalik tashqariga cho'zilsa, ko'rsatkich shuncha yuqori. */
+  function radar(series) {
+    const W = 380, H = 262, cx = W / 2, cy = 136, R = 88, axes = t().axes;
+    const low = Math.min(40, Math.floor(Math.min(...series.flatMap(s => s.values.filter(v => v != null))) / 10) * 10), k = v => Math.max(0, (v - low) / (100 - low)) * R;
+    const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+    const ring = r => [0, 1, 2, 3, 4].map(i => pt(i, r).map(v => v.toFixed(1)).join(",")).join(" ");
+    const svg = h("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": series.map(s => `${s.name}: ${axes.map((a, i) => `${a} ${nf(s.values[i], 1)}`).join(", ")}`).join("; ") });
+    for (let v = 100; v > low; v -= 20) svg.append(h("svg:polygon", { points: ring(k(v)), class: "web" }));
+    axes.forEach((name, i) => {
+      const [x1, y1] = pt(i, R), [lx, ly] = pt(i, R + 13), cut = name.lastIndexOf(" "), anchor = Math.abs(lx - cx) < 8 ? "middle" : lx > cx ? "start" : "end";
+      const lines = cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name], top = i === 0 ? ly - 14 * (lines.length - 1) : ly + (lines.length > 1 ? -2 : 5);
+      svg.append(h("svg:line", { x1: cx, y1: cy, x2: x1, y2: y1, class: "web" }), h("svg:text", { "text-anchor": anchor }, lines.map((l, n) => h("svg:tspan", { x: lx, y: top + n * 14 }, l))));
+    });
+    for (const s of [...series].reverse()) { // yo'q ko'rsatkich (masalan, App Store'da yo'q ilova) chizilmaydi
+      const pts = s.values.map((v, i) => v == null ? null : pt(i, k(v))).filter(Boolean);
+      svg.append(h("svg:polygon", { points: pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" "), fill: `var(${s.color})`, "fill-opacity": .13, stroke: `var(${s.color})`, "stroke-width": 2, "stroke-linejoin": "round" }),
+        pts.map(p => h("svg:circle", { cx: p[0], cy: p[1], r: 4, class: "dot", fill: `var(${s.color})` })));
+    }
+    hover(svg, () => [...axes.map((a, i) => h("div", { class: "radar-row" }, h("span", { class: "muted" }, a), series.map(s => h("b", { style: { color: `var(${s.color})` } }, nf(s.values[i], 1)))))]);
+    return h("div", { class: "chart radar" }, svg, h("ul", { class: "keys" }, series.map(s => h("li", {}, h("i", { style: { background: `var(${s.color})` } }), s.name))));
   }
 
   function facts(rows) {
@@ -277,7 +403,7 @@
 
   /** Reyting shkalasi: gorizontal o'q – ball, ustunlar – AAA…D pog'onalari, belgilar – ilovalar. */
   function ladder(rows, cur) {
-    const W = 1270, pad = 14, size = rows.length > 24 ? 30 : 34, step = D.qadam;
+    const W = 1270, pad = 14, corner = Math.min(8, 4 + Z.round / 2), size = rows.length > 24 ? 30 : 34, step = D.qadam;
     const floor = 100 - step * 9; // D pog'onasi shu yerdan pastda
     const min = Math.min(floor - 5, Math.floor(Math.min(...rows.map(r => r.f), 100) - 2));
     const X = v => pad + (v - min) / (100 - min) * (W - pad * 2);
@@ -307,11 +433,11 @@
         class: "mark" + (match(r) ? "" : " dim"), tabindex: 0, role: "button", "aria-label": `${r.r}. ${r.n}: ${nf(r.f, 2)}`,
         onclick: () => openDetail(r.n, cur), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(r.n, cur); } },
       },
-        h("svg:rect", { x: x0, y, width: size, height: size, rx: 8, fill: "var(--soft)" }),
+        h("svg:rect", { x: x0, y, width: size, height: size, rx: corner, fill: "var(--soft)" }),
         h("svg:text", { x: cx, y: y + size / 2 + 5, "text-anchor": "middle", fill: "var(--muted)", style: "font:700 14px var(--cond)" }, r.n.slice(0, 2)),
-        h("svg:clipPath", { id }, h("svg:rect", { x: x0, y, width: size, height: size, rx: 8 })),
+        h("svg:clipPath", { id }, h("svg:rect", { x: x0, y, width: size, height: size, rx: corner })),
         safeUrl(info.i) ? h("svg:image", { href: iconUrl(info.i), x: x0, y, width: size, height: size, "clip-path": `url(#${id})`, preserveAspectRatio: "xMidYMid slice", onerror: e => e.target.remove() }) : null,
-        h("svg:rect", { class: "ring", x: x0, y, width: size, height: size, rx: 8, fill: "none" }));
+        h("svg:rect", { class: "ring", x: x0, y, width: size, height: size, rx: corner, fill: "none" }));
       hover(g, () => [h("b", {}, `${nf(r.f, 2)}  ${D.shkala[r.g - 1].k}`), h("div", {}, `${r.r}. ${r.n}`), info.t ? h("div", { class: "muted" }, info.t) : ""]);
       svg.append(g);
     }
@@ -359,9 +485,10 @@
           return [h("span", { class: "num" }, `${s} ★`), h("div", { class: "track" }, h("i", { style: { width: pc + "%" } })), h("span", { class: "num r" }, nf(p.c[i])), h("span", { class: "num r muted" }, `${nf(pc, 1)}%`)];
         })),
         h("dl", { class: "pairs" }, pair(x.vert, nf(p.v, 2)), pair(x.horiz, nf(p.h, 2)), pair(x.avg, nf(p.avg, 2)), pair(x.ratings, nf(p.n)),
-          "inst" in p && pair(x.installs, nf(p.inst)), pair(x.updated, dm(p.upd)), p.ver && pair(x.version, p.ver))],
+          "inst" in p && pair(x.installs, nf(p.inst)), p.upd && pair(x.updated, dm(p.upd)), p.ver && pair(x.version, p.ver))],
       safeUrl(url) && h("p", { style: "margin:10px 0 0" }, h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, x.openStore)));
-    const u = r.u, days = D.sanalar.map((d, i) => [d, D.ballar[name][i]]).filter(p => p[1] != null);
+    const u = r.u, past = periods().map(p => ({ ...p, v: D.ballar[name][D.sanalar.indexOf(p.asof)] })).filter(p => p.v != null);
+    const unit = (label, v) => v == null ? label : `${label} (${v})`;
     $("drawer").replaceChildren(
       h("div", { class: "d-head" }, icon(name), h("div", {}, h("h2", { id: "drawer-title" }, name), h("p", {}, info.t || "")), h("button", { type: "button", onclick: () => $("drawer").close() }, x.close)),
       h("div", { class: "d-body" },
@@ -371,9 +498,11 @@
           h("div", { class: "parts", "aria-hidden": "true" }, parts.filter(p => p[1]).map(p => h("i", { style: { width: p[1] + "%", background: `var(${p[3]})` } }))),
           h("ul", { class: "legend" }, parts.filter(p => p[1]).map(p => h("li", {}, h("i", { style: { background: `var(${p[3]})` } }), h("span", {}, p[0], h("span", { class: "muted num" }, `  ${p[2]}`)), h("b", { class: "num" }, nf(p[1], 2)))))),
         storeBlock("Google Play", r.gp, info.gp), storeBlock("App Store", r.as, info.as),
-        h("section", {}, h("h3", {}, x.act), h("dl", { class: "pairs" },
-          pair(`${x.aAge} (${x.daysN(nf(u.d))})`, nf(u.a, 2)), pair(`${x.aInst} (${nf(u.ipd)})`, nf(u.i, 2)), pair(`${x.aRate} (${nf(u.rpd, 1)})`, nf(u.n, 2)), pair(x.aShare, nf(u.p, 2)))),
-        days.length > 1 && h("section", {}, h("h3", {}, x.trend), lineChart([{ name, color: "--s1", values: days.map(p => p[1]) }], days.map(p => dm(p[0])), { height: 210, width: 560, digits: 2 })),
+        h("section", {}, h("h3", {}, x.versus), radar([{ name, color: "--accent", values: profile(r) }, { name: x.sectorAvg, color: "--s2", values: S.sek === info.s ? sectorProfile(day) : [] }].filter(v => v.values.length))),
+        h("section", {}, h("h3", {}, x.act), h("dl", { class: "pairs" }, pair(x.cols.u, nf(u.s, 2)),
+          u.a != null && pair(unit(x.aAge, u.d && x.daysN(nf(u.d))), nf(u.a, 2)), u.i != null && pair(unit(x.aInst, u.ipd != null ? nf(u.ipd) : null), nf(u.i, 2)),
+          u.n != null && pair(unit(x.aRate, u.rpd != null ? nf(u.rpd, 1) : null), nf(u.n, 2)), u.p != null && pair(x.aShare, nf(u.p, 2)))),
+        past.length > 1 && h("section", {}, h("h3", {}, x.trend), lineChart([{ name, color: "--accent", values: past.map(p => p.v) }], past, { height: 210, width: 560, digits: 2 })),
       ));
     $("drawer").showModal();
     $("drawer").scrollTop = 0;
@@ -403,23 +532,24 @@
           picks.map(p => h("span", { class: "chip" }, h("i", { style: { background: `var(${p.color})` } }), p.n, h("button", { type: "button", "aria-label": `${x.remove}: ${p.n}`, onclick: () => { slots[slots.indexOf(p.n)] = null; render(); } }, "×"))),
           free >= 0 && h("select", { "aria-label": x.add, onchange: e => { slots[free] = e.target.value; render(); } }, h("option", { value: "", selected: true, disabled: true }, x.add),
             sectorApps().filter(n => !slots.includes(n)).sort((a, b) => a.localeCompare(b)).map(n => h("option", { value: n }, n)))),
-        list.length < 2 ? h("div", { class: "empty" }, h("b", {}, x.few), x.fewHint) : series.length ? lineChart(series, list.map(p => p.label), { height: 430, width: 1230, digits, invert: S.metric === "r", names: true }) : null),
+        list.length < 2 ? h("div", { class: "empty" }, h("b", {}, x.few), x.fewHint) : series.length ? lineChart(series, list, { height: 430, width: 1230, digits, invert: S.metric === "r", names: true }) : null),
       series.length ? h("div", { class: "table-wrap" }, h("table", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, x.period), series.map(s => h("th", { class: "r", scope: "col" }, s.name)))),
         h("tbody", {}, list.map((p, k) => h("tr", {}, h("td", {}, p.label + (p.open ? ` (${x.open})` : "")), series.map(s => h("td", { class: "r cell-num" }, nf(s.values[k], digits))))).reverse().slice(0, 60)))) : null,
     ];
   }
 
-  function lineChart(series, labels, { width: W, height: H, digits, invert, names }) {
+  /** points — davrlar ({label, tick}); series — [{name, color, values}] */
+  function lineChart(series, points, { width: W, height: H, digits, invert, names }) {
     const nums = series.flatMap(s => s.values).filter(v => v != null);
     let lo = Math.min(...nums), hi = Math.max(...nums);
     if (digits) { const g = Math.max((hi - lo) * .12, .25); lo = Math.max(0, lo - g); hi = Math.min(100, hi + g); } else { lo = Math.max(1, lo - 1); hi += 1; }
-    const L = 48, R = names ? 210 : 16, top = 14, B = 30, n = labels.length;
+    const L = 48, R = names ? 210 : 16, top = 14, B = 30, n = points.length;
     const X = i => L + (n < 2 ? .5 : i / (n - 1)) * (W - L - R), f = v => (v - lo) / (hi - lo || 1), Y = v => top + (invert ? f(v) : 1 - f(v)) * (H - top - B);
     const svg = h("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": series.map(s => s.name).join(", ") });
     for (const v of ticks(lo, hi, 7, !digits)) svg.append(h("svg:line", { class: "grid", x1: L, x2: W - R, y1: Y(v), y2: Y(v) }), h("svg:text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, nf(v, digits && hi - lo < 5 ? 1 : 0)));
-    const every = Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 130)));
-    labels.forEach((l, i) => { if ((n - 1 - i) % every === 0) svg.append(h("svg:text", { x: X(i), y: H - 8, "text-anchor": i === n - 1 && !names ? "end" : "middle" }, l.split(",")[0])); });
+    const every = Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 64)));
+    points.forEach((p, i) => { if ((n - 1 - i) % every === 0) svg.append(h("svg:text", { x: X(i), y: H - 8, "text-anchor": i === n - 1 && !names && n > 1 ? "end" : "middle" }, p.tick)); });
     const cross = h("svg:line", { class: "cross", y1: top, y2: H - B, visibility: "hidden" });
     svg.append(cross);
     const ends = [];
@@ -440,7 +570,7 @@
     svg.addEventListener("pointermove", e => {
       const i = at(e);
       cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
-      showTip(e.clientX, e.clientY, [h("div", { class: "muted" }, labels[i]), ...[...series].sort((a, b) => ((b.values[i] ?? -1) - (a.values[i] ?? -1)) * (invert ? -1 : 1)).map(s => h("div", { class: "row" }, h("i", { style: { background: `var(${s.color})` } }), h("b", {}, nf(s.values[i], digits)), h("span", {}, s.name)))]);
+      showTip(e.clientX, e.clientY, [h("div", { class: "muted" }, points[i].label), ...[...series].sort((a, b) => ((b.values[i] ?? -1) - (a.values[i] ?? -1)) * (invert ? -1 : 1)).map(s => h("div", { class: "row" }, h("i", { style: { background: `var(${s.color})` } }), h("b", {}, nf(s.values[i], digits)), h("span", {}, s.name)))]);
     });
     svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
     return h("div", { class: "chart" }, svg);
@@ -453,42 +583,31 @@
 
   /* ───────── Ma'lumot holati ───────── */
   function viewHealth({ day }) {
-    const x = t(), log = [...D.jurnal].reverse();
+    const x = t(), log = [...D.jurnal].reverse(), daily = D.sanalar.filter((_, i) => D.manbalar[i] !== "nashr"), archive = D.sanalar.filter((_, i) => D.manbalar[i] === "nashr");
     const stale = Object.entries(day.ilovalar).filter(([, r]) => r.gp?.eski || r.as?.eski);
+    const warn = new Map(); // bitta ilovaning bir xil muammosi (ikki do'kon) bitta qatorda
+    for (const w of D.ogohlantirishlar) { const k = w.n + "|" + w.k; (warn.get(k) || warn.set(k, { ...w, v: [] }).get(k)).v.push(w.v); }
+    const month = d => PER.oy.label(d.slice(0, 7)), stamp = s => s ? `${dm(s.slice(0, 10))}, ${s.slice(11)}` : "–";
     return [
       h("div", { class: "two" },
-        h("section", { class: "panel" }, h("h3", {}, x.hLast), h("p", { style: "margin:0" }, D.yangilangan || x.hNever)),
-        h("section", { class: "panel" }, h("h3", {}, x.hDays), h("p", { style: "margin:0" }, x.hTotal(D.sanalar.length, dm(D.sanalar[0]), dm(D.sanalar.at(-1)))))),
-      h("section", { class: "panel" }, h("h3", {}, x.hWarn), D.ogohlantirishlar.length ? h("ul", { class: "warn" }, D.ogohlantirishlar.map(w => h("li", {}, w))) : h("p", { style: "margin:0" }, x.hOk)),
+        h("section", { class: "panel" }, h("h3", {}, x.hLast), h("p", { class: "flat" }, D.yangilangan ? stamp(D.yangilangan) : x.hNever)),
+        h("section", { class: "panel" }, h("h3", {}, x.hDays), daily.length ? h("p", { class: "flat" }, x.hTotal(daily.length, dm(daily[0]))) : null, archive.length ? h("p", { class: "flat" }, x.hArchive(archive.length, month(archive[0]), month(archive.at(-1)))) : null)),
+      h("section", { class: "panel" }, h("h3", {}, x.hWarn), warn.size ? h("ul", { class: "warn" }, [...warn.values()].map(w => h("li", {}, h("b", {}, w.n), `: ${x.warn[w.k](w.v.filter(Boolean).join(", "))}`))) : h("p", { class: "flat" }, x.hOk)),
       stale.length ? h("section", { class: "panel" }, h("h3", {}, x.hStale), h("p", { class: "lead" }, x.hStaleLead),
         h("ul", { class: "warn" }, stale.map(([n, r]) => h("li", {}, `${n}: ${[r.gp?.eski && `Google Play – ${dm(r.gp.eski)}`, r.as?.eski && `App Store – ${dm(r.as.eski)}`].filter(Boolean).join(", ")}`)))) : null,
       log.length ? h("section", {}, h("h3", {}, x.hLog), h("div", { class: "table-wrap" }, h("table", {},
         h("thead", {}, h("tr", {}, x.hCols.map(c => h("th", { scope: "col" }, c)))),
-        h("tbody", {}, log.map(l => h("tr", {}, h("td", { class: "cell-num" }, dm(l.hisobot_kuni)), h("td", { class: "cell-num" }, l.tugadi), h("td", { class: "cell-num" }, `${l.gp_ok}/${l.gp_jami}`), h("td", { class: "cell-num" }, `${l.as_ok}/${l.as_jami}`), h("td", {}, l.xatolar || "–"))))))) : null,
+        h("tbody", {}, log.map(l => h("tr", {}, h("td", { class: "cell-num" }, dm(l.hisobot_kuni)), h("td", { class: "cell-num" }, stamp(l.tugadi)), h("td", { class: "cell-num" }, `${l.gp_ok}/${l.gp_jami}`), h("td", { class: "cell-num" }, `${l.as_ok}/${l.as_jami}`), h("td", {}, l.xatolar || "–"))))))) : null,
     ];
   }
 
   /* ───────── Metodika ───────── */
   function viewMethod() {
-    const m = D.metodika, uz = S.til === "uz", pc = v => nf(v * 100) + "%", stars = [5, 4, 3, 2, 1].map(s => [s, m[`yulduz_${s}`]]), wsum = stars.reduce((a, [, p]) => a + p.ogirlik, 0);
-    const steps = uz ? [
-      ["Vertikal ball", `Har bir yulduz bo'yicha ilovaning sektor ichidagi o'rni (${pc(m.orin_salmogi)}) va baholar sonidagi ulushi (${pc(m.ulush_salmogi)}) ballga aylantiriladi. 5 yulduzning salmog'i eng katta: ${stars.map(([s, p]) => `${s}★ – ${p.ogirlik}/${wsum}`).join(", ")}.`],
-      ["Gorizontal ball", "Ilova olgan yulduzlarning o'rtacha qiymati 100 ballik shkalaga o'tkaziladi: o'rtacha yulduz / 5 × 100."],
-      ["Do'kon balli", `Vertikal (${pc(m.vertikal_salmogi)}) va gorizontal (${pc(m.gorizontal_salmogi)}) ballar yig'indisi. Google Play va App Store uchun alohida hisoblanadi.`],
-      ["Foydalanuvchilar faolligi", `Ilova yoshi ${pc(m.faollik_yosh)}, kunlik yuklashlar ${pc(m.faollik_yuklash)}, kunlik baholar ${pc(m.faollik_baholar)}, baholarning yuklashlarga nisbati ${pc(m.faollik_ulush)}.`],
-      ["Yakuniy ball", `Ikki do'kon balli baholar soniga mutanosib qo'shiladi (${pc(m.yakuniy_dokonlar)}) va faollik balli qo'shiladi (${pc(m.yakuniy_faollik)}).`],
-      ["Davr reytingi", "Kunlik, haftalik, oylik va yillik reyting davr ichida ma'lumot yig'ilgan oxirgi sana holatiga olinadi. Davr tugamagan bo'lsa, «joriy» deb belgilanadi."],
-    ] : [
-      ["Вертикальный балл", `По каждой звезде в балл переводятся место приложения внутри сектора (${pc(m.orin_salmogi)}) и доля в числе оценок (${pc(m.ulush_salmogi)}). Наибольший вес у 5 звёзд: ${stars.map(([s, p]) => `${s}★ – ${p.ogirlik}/${wsum}`).join(", ")}.`],
-      ["Горизонтальный балл", "Среднее число звёзд приводится к 100-балльной шкале: средняя оценка / 5 × 100."],
-      ["Балл магазина", `Сумма вертикального (${pc(m.vertikal_salmogi)}) и горизонтального (${pc(m.gorizontal_salmogi)}) баллов. Считается отдельно для Google Play и App Store.`],
-      ["Активность пользователей", `Возраст приложения ${pc(m.faollik_yosh)}, загрузки в день ${pc(m.faollik_yuklash)}, оценки в день ${pc(m.faollik_baholar)}, отношение оценок к загрузкам ${pc(m.faollik_ulush)}.`],
-      ["Итоговый балл", `Баллы двух магазинов складываются пропорционально числу оценок (${pc(m.yakuniy_dokonlar)}), затем добавляется активность (${pc(m.yakuniy_faollik)}).`],
-      ["Рейтинг за период", "Дневной, недельный, месячный и годовой рейтинг берётся на последнюю дату сбора внутри периода. Незавершённый период помечен как «текущий»."],
-    ];
+    const x = t(), m = D.metodika, stars = [5, 4, 3, 2, 1].map(n => [n, m[`yulduz_${n}`].ogirlik]), all = stars.reduce((a, [, w]) => a + w, 0);
+    const steps = METODIKA_MATNI[S.til](m, v => nf(v * 100) + "%", stars.map(([n, w]) => `${n}★ – ${w}/${all}`).join(", "));
     return [h("div", { class: "two" },
-      h("section", { class: "panel" }, h("h2", {}, t().tabs.metodika), h("ol", { class: "steps" }, steps.map(([a, b]) => h("li", {}, h("b", {}, a), h("div", {}, b))))),
-      h("section", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t().cols.g), h("th", { scope: "col" }, uz ? "Ball" : "Баллы"), h("th", { scope: "col" }, uz ? "Ma'nosi" : "Значение"))),
+      h("section", { class: "panel" }, h("h2", {}, x.tabs.metodika), h("ol", { class: "steps" }, steps.map(([a, b]) => h("li", {}, h("b", {}, a), h("div", {}, b))))),
+      h("section", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, [x.cols.g, x.score, x.meaning].map(c => h("th", { scope: "col" }, c)))),
         h("tbody", {}, D.shkala.map((g, i) => h("tr", {}, h("td", {}, gradeEl(i + 1)), h("td", { class: "cell-num" }, `${i === D.shkala.length - 1 ? 0 : 100 - D.qadam * (i + 1)}–${100 - D.qadam * i}`), h("td", {}, g[S.til])))))))];
   }
 
@@ -512,15 +631,15 @@
   async function exportExcel() {
     const x = t(), list = periods(), i = Math.max(0, list.findIndex(p => p.key === S.key)), cur = list[i], prev = list[i - 1];
     const [day, before] = await Promise.all([loadDay(cur.asof), loadDay(prev?.asof)]);
-    const head = [x.cols.r, x.cols.mv, x.cols.n, x.tabs.reyting === "Reyting" ? "Ilova" : "Приложение", x.cols.g, x.cols.f, "Google Play", "App Store", x.cols.u, x.cols.cnt, x.cols.inst,
+    const head = [x.cols.r, x.cols.mv, x.cols.n, x.app, x.cols.g, x.cols.f, "Google Play", "App Store", x.cols.u, x.cols.cnt, x.cols.inst,
       ...["Google Play", "App Store"].flatMap(s => [5, 4, 3, 2, 1].map(n => `${s} ${n}★`))];
     const sheet = sec => {
       const keep = S.sek; S.sek = sec.id;
       const rows = rowsFor(day, before, prev).map(r => [r.r, r.mv, r.n, D.ilovalar[r.n].t, `(uz) ${D.shkala[r.g - 1].k}`, r.f, r.gp, r.as, r.u, r.cnt, r.inst, ...(r.d.gp?.c || Array(5).fill(null)), ...(r.d.as?.c || Array(5).fill(null))]);
       S.sek = keep;
-      return { name: sec[S.til], rows: [[`${x.title}. ${sec[S.til]}`], [x.sub(dm(cur.asof), x.per[S.per], cur.open)], [], head, ...rows] };
+      return { name: sec[S.til], rows: [[`${AGENTLIK.nom}. ${x.title}. ${sec[S.til]}`], [x.sub(dm(cur.asof), x.per[S.per], cur.open)], [`${x.disclaimer} © ${Math.max(AGENTLIK.yil, +cur.asof.slice(0, 4))} ${AGENTLIK.nom}`], head, ...rows] };
     };
-    const url = URL.createObjectURL(xlsx(D.sektorlar.map(sheet)));
+    const url = URL.createObjectURL(xlsx(D.sektorlar.map(sheet).filter(s => s.rows.length > 4)));
     h("a", { href: url, download: `reyting_${S.per}_${cur.key}.xlsx` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }

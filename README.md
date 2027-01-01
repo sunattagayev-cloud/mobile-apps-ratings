@@ -34,6 +34,8 @@ So'ng `docs/index.html` faylini brauzerda oching. Bitta mustaqil HTML fayl kerak
 | Yig'ish vaqtini o'zgartirish | `.github/workflows/kunlik.yml` dagi `cron` qatorlari va `config/sozlamalar.toml` dagi `asosiy_vaqt` |
 | Metodika salmoqlari va chegaralar | `config/sozlamalar.toml` |
 | Ro'yxatni tekshirish | `python -m reyting check` |
+| Sloganlar, ogohlantirish matni, sayt va Telegram havolalari, tarjimalar (uz, ru, en) | `docs/assets/matn.js` |
+| Logotip | `docs/assets/logo.svg` (sarlavha, karta va pastki qismda), `belgi.svg` (brauzer yorlig'i) |
 
 O'zgarish `main` ga tushishi bilan reytinglar qayta hisoblanadi. Diqqat: salmoq yoki ro'yxat o'zgarsa, **o'tgan kunlar reytingi ham** yangi qoida bilan qayta hisoblanadi.
 
@@ -47,6 +49,8 @@ python -m reyting import --sana 2026-11-30 --gplay google_play_ilovalar_statisti
 python -m reyting import --sana 2026-10-31 --workbook Bank_mobile_apps_2026_10.xlsx
 python -m reyting build
 ```
+
+`data/nashr/oylik.csv` — agentlik avval [Bank-apps-rating](https://github.com/sunattagayev-cloud/Bank-apps-rating) saytida e'lon qilgan oylik natijalar. Ular qayta hisoblanmaydi va faqat oylik hamda yillik reytingda ko'rinadi. Xuddi shu sana uchun xom ma'lumot yuklansa, u ustun turadi. Arxivni yangilash: `python -m reyting import --arxiv bank_apps_database.json`.
 
 ## Metodika
 
@@ -90,7 +94,7 @@ Soat 06:00 gacha ishga tushgan yig'ish oldingi kunga yoziladi, shuning uchun Git
 ```
 config/      ilovalar ro'yxati va sozlamalar
 reyting/     collect (yig'ish) · scoring (metodika) · build (hisoblash) · importer (tarix)
-data/        kunlik suratlar (CSV), yig'ish jurnali
+data/        kunlik suratlar (CSV), e'lon qilingan oylik arxiv, yig'ish jurnali
 docs/        dashboard
 tests/       testlar
 ```

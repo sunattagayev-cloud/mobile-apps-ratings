@@ -8,9 +8,9 @@ from datetime import date
 from pathlib import Path
 
 from . import build as build_mod
-from . import importer
+from . import importer, nashr
 from .collect import collect, main_run_done
-from .config import Paths, load_apps, load_settings, report_day, validate_apps
+from .config import WARNING_TEXT, Paths, load_apps, load_settings, report_day, validate_apps
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,11 +27,13 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--standalone", type=Path, metavar="FAYL", help="bitta mustaqil HTML fayl ham yaratish")
 
     i = sub.add_parser("import", help="o'tgan oylar ma'lumotini Excel'dan yuklash")
-    i.add_argument("--sana", type=date.fromisoformat, required=True, help="YYYY-MM-DD")
+    i.add_argument("--sana", type=date.fromisoformat, help="YYYY-MM-DD (--arxiv dan boshqa hamma holatda shart)")
     i.add_argument("--workbook", type=Path, help="Bank_mobile_apps_YYYY_MM.xlsx")
     i.add_argument("--gplay", type=Path, help="google_play_ilovalar_statistikasi_*.xlsx")
     i.add_argument("--appstore", type=Path, help="appstore_*.xlsx")
     i.add_argument("--appbrain", type=Path, help="app_downloads_c.xlsx")
+
+    i.add_argument("--arxiv", type=Path, help="bank_apps_database.json: avval e'lon qilingan oylik reytinglar")
 
     sub.add_parser("check", help="ilovalar ro'yxatini tekshirish")
     args = p.parse_args(argv)
@@ -57,15 +59,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "import":
-        if not any((args.workbook, args.gplay, args.appstore)):
-            p.error("import uchun --workbook yoki --gplay/--appstore kerak")
+        if args.arxiv:
+            print(f"Arxiv: {nashr.import_json(paths, args.arxiv)} ta oylik natija → {nashr.archive_path(paths)}")
+            return 0
+        if not args.sana or not any((args.workbook, args.gplay, args.appstore)):
+            p.error("import uchun --sana va --workbook yoki --gplay/--appstore kerak")
         importer.run(paths, args.sana, {a.name for a in load_apps(paths, include_inactive=True)}, args.gplay, args.appstore, args.appbrain, args.workbook)
         return 0
 
     problems = validate_apps(apps, report_day(settings))
     print(f"{len(apps)} ta faol tashkilot")
     for x in problems:
-        print("  ⚠", x)
+        print("  ⚠", f"{x['n']}:", WARNING_TEXT[x["k"]].format(**x))
     return 0
 
 

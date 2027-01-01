@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Sektor nomi har xil yozilishi mumkin (ORGANIZATION / ORGANIZATIONS)
 SECTORS = {
-    "BANK": {"uz": "Banklar", "ru": "Банки"},
-    "PAYMENT ORGANIZATION": {"uz": "To'lov tashkilotlari", "ru": "Платёжные организации"},
-    "MARKET PLACE": {"uz": "Marketpleyslar", "ru": "Маркетплейсы"},
-    "INSURANCE": {"uz": "Sug'urta", "ru": "Страхование"},
+    "BANK": {"uz": "Banklar", "ru": "Банки", "en": "Banks"},
+    "PAYMENT ORGANIZATION": {"uz": "To'lov tashkilotlari", "ru": "Платёжные организации", "en": "Payment companies"},
+    "MARKET PLACE": {"uz": "Marketpleyslar", "ru": "Маркетплейсы", "en": "Marketplaces"},
+    "INSURANCE": {"uz": "Sug'urta", "ru": "Страхование", "en": "Insurance"},
 }
 SECTOR_ALIASES = {"PAYMENT ORGANIZATIONS": "PAYMENT ORGANIZATION", "MARKETPLACE": "MARKET PLACE"}
 
@@ -143,20 +143,31 @@ def load_apps(paths: Paths, include_inactive: bool = False) -> list[App]:
     return apps
 
 
-def validate_apps(apps: list[App], today: date) -> list[str]:
-    """Ro'yxatdagi shubhali joylar — yig'ishni to'xtatmaydi, ogohlantiradi."""
+def validate_apps(apps: list[App], today: date) -> list[dict]:
+    """Ro'yxatdagi shubhali joylar — yig'ishni to'xtatmaydi, ogohlantiradi.
+
+    Har biri {"k": kod, "n": nom, "v": qiymat}: matnini dashboard uch tilda o'zi chiqaradi."""
     out = []
     for a in apps:
         if a.sector not in SECTORS:
-            out.append(f"{a.name}: noma'lum sektor '{a.sector}'")
+            out.append({"k": "sektor", "n": a.name, "v": a.sector})
         if a.gp_url and not a.package:
-            out.append(f"{a.name}: Google Play havolasida id topilmadi")
+            out.append({"k": "havola", "n": a.name, "v": "Google Play"})
         if a.as_url and not a.store_id:
-            out.append(f"{a.name}: App Store havolasida id topilmadi")
+            out.append({"k": "havola", "n": a.name, "v": "App Store"})
         if not a.released:
-            out.append(f"{a.name}: chiqarilgan sana ko'rsatilmagan")
+            out.append({"k": "sana_yoq", "n": a.name})
         elif a.released > today:
-            out.append(f"{a.name}: chiqarilgan sana kelajakda ({a.released})")
+            out.append({"k": "sana_kelajak", "n": a.name, "v": a.released.isoformat()})
         if a.storefront and a.storefront != "uz":
-            out.append(f"{a.name}: App Store havolasi '{a.storefront}' do'koniga tegishli (boshqalar — uz)")
+            out.append({"k": "vitrina", "n": a.name, "v": a.storefront})
     return out
+
+
+WARNING_TEXT = {
+    "sektor": "noma'lum sektor '{v}'",
+    "havola": "{v} havolasida ilova id'si topilmadi",
+    "sana_yoq": "chiqarilgan sana ko'rsatilmagan",
+    "sana_kelajak": "chiqarilgan sana kelajakda ({v})",
+    "vitrina": "App Store havolasi '{v}' do'koniga tegishli (boshqalar — uz)",
+}

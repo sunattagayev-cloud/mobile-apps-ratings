@@ -15,6 +15,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import nashr
 from .config import SECTORS, App, Paths, validate_apps
 from .scoring import SCALE, STARS, AppInput, score_sector
 from .storage import ERROR, NOT_FOUND, History, atomic_write, load_meta, read_log, snapshot_days
@@ -83,15 +84,21 @@ def _js(call: str, payload, *head: str) -> str:
 def build(paths: Paths, settings: dict, apps: list[App]) -> dict:
     """Barcha kunlarni qayta hisoblaydi (natija bir xil bo'lsa, fayllarga tegmaydi)."""
     hist = History(paths, settings["umumiy"]["max_eskirish_kun"])
-    days = snapshot_days(paths)
+    snapshots = set(snapshot_days(paths))
+    archive = {d: rows for d, rows in nashr.load(paths).items() if d not in snapshots}
+    days = sorted(snapshots | set(archive))
+    known = {a.name for a in apps}
     meta = load_meta(paths)
     data = paths.docs / "data"
     (data / "kun").mkdir(parents=True, exist_ok=True)
 
     finals: dict[str, list] = {a.name: [] for a in apps}
-    sources, last = [], None
+    sources = []
     for d in days:
-        last = compute_day(d, apps, hist, settings["metodika"])
+        if d in archive:
+            last = nashr.day_json(d, archive[d], known, settings["metodika"]["shkala_qadami"])
+        else:
+            last = compute_day(d, apps, hist, settings["metodika"])
         atomic_write(data / "kun" / f"{d.isoformat()}.js", _js("REYTING.kun", last, d.isoformat()))
         sources.append(last["manba"])
         for a in apps:
@@ -105,20 +112,20 @@ def build(paths: Paths, settings: dict, apps: list[App]) -> dict:
     tz = ZoneInfo(settings["umumiy"]["vaqt_mintaqasi"])
     log = read_log(paths)
     warnings = validate_apps(apps, datetime.now(tz).date())
-    if last:
-        errors = hist.day(days[-1])
+    if snapshots:
+        errors = hist.day(max(snapshots))
         for a in apps:
             row = errors.get(a.name, {})
             for prefix, store, has in (("gp", "Google Play", a.package), ("as", "App Store", a.store_id)):
                 st = row.get(f"{prefix}_holat")
                 if has and st == NOT_FOUND:
-                    warnings.append(f"{a.name}: {store} sahifasi topilmadi (ilova olib tashlangan yoki havola o'zgargan)")
+                    warnings.append({"k": "topilmadi", "n": a.name, "v": store})
                 elif has and st == ERROR:
-                    warnings.append(f"{a.name}: {store} — {row.get('xato') or 'yigʻishda xato'}")
+                    warnings.append({"k": "xato", "n": a.name, "v": store})
     overview = {
         "yangilangan": log[-1]["tugadi"] if log else None,
         "sektorlar": [{"id": k, **v} for k, v in SECTORS.items() if any(a.sector == k for a in apps)],
-        "shkala": [{"k": g, "uz": uz, "ru": ru} for g, uz, ru in SCALE],
+        "shkala": [{"k": g, "uz": uz, "ru": ru, "en": en} for g, uz, ru, en in SCALE],
         "qadam": settings["metodika"]["shkala_qadami"],
         "metodika": settings["metodika"],
         "ilovalar": {
@@ -151,8 +158,13 @@ def standalone(paths: Paths, target: Path) -> Path:
     days = "".join(p.read_text(encoding="utf-8") for p in sorted((docs / "data" / "kun").glob("*.js")))
     safe = lambda js: js.replace("</", "<\\/")  # noqa: E731 — </script> matni skriptni uzib qo'ymasligi uchun
     html = re.sub(r'<link rel="stylesheet"[^>]*>', lambda _: f"<style>{css}</style>", html)
-    html = html.replace('<script src="assets/app.js"></script>', f"<script>{safe((docs / 'assets' / 'app.js').read_text(encoding='utf-8'))}</script>")
+    html = re.sub(
+        r'<script src="(assets/[\w.]+)"></script>',
+        lambda m: f"<script>{safe((docs / m.group(1)).read_text(encoding='utf-8'))}</script>", html,
+    )
     html = html.replace('<script src="data/umumiy.js"></script>', f"<script>{safe(days)}{safe((docs / 'data' / 'umumiy.js').read_text(encoding='utf-8'))}</script>")
+    logo = "data:image/svg+xml;base64," + base64.b64encode((docs / "assets" / "logo.svg").read_bytes()).decode()
+    html = html.replace("assets/logo.svg", logo).replace("assets/belgi.svg", logo)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding="utf-8")
     return target
