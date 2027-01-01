@@ -12,6 +12,8 @@ kun_chegarasi_soat = 6
 max_eskirish_kun = 7
 
 [yigish]
+# Asosiy yig'ish shu vaqtdan keyin boshlangan bo'lishi kerak. kunlik.yml dagi cron o'zgarsa, buni ham o'zgartiring
+asosiy_vaqt = "20:00"
 mamlakat = "uz"
 til = "uz"
 kutish_soniya = 1.2          # so'rovlar orasidagi tanaffus

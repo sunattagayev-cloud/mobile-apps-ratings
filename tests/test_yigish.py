@@ -115,6 +115,19 @@ def test_xato_bolsa_eski_qiymat_olinadi_va_qayta_yigiladi(env, monkeypatch):
     assert (snap["BIR"]["gp_5"], snap["IKKI"]["gp_5"], snap["IKKI"]["xato"]) == ("20", "30", "")
 
 
+def test_asosiy_yigish_otib_ketsa_keyingisi_toliq_yigadi(tmp_path):
+    from reyting.storage import append_log
+
+    paths, day = Paths(tmp_path), date(2026, 12, 31)
+    yoz = lambda t, r="asosiy": append_log(paths, {"hisobot_kuni": "2026-12-31", "boshlandi": t, "rejim": r})  # noqa: E731
+    assert not col.main_run_done(paths, day, "20:00")
+    yoz("2026-12-31 10:00")  # kunduzi qo'lda ishga tushirilgan
+    yoz("2026-12-31 22:37", "qayta")
+    assert not col.main_run_done(paths, day, "20:00")
+    yoz("2027-01-01 00:47")  # kechikkan, lekin to'liq yig'ish
+    assert col.main_run_done(paths, day, "20:00")
+
+
 def test_baholar_birdan_yoqolsa_xato_deb_qaraladi(env, monkeypatch):
     paths, s = env
     monkeypatch.setattr(google_play, "fetch", lambda p, **k: (_ok(10), {}))

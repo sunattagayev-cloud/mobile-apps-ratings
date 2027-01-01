@@ -20,7 +20,7 @@ har kuni 20:37 (Toshkent)
 
 ```bash
 pip install -r requirements.txt
-python -m reyting collect      # bugungi ma'lumotni yig'ish (taxminan 3–5 daqiqa)
+python -m reyting collect      # bugungi ma'lumotni yig'ish (taxminan 3 daqiqa)
 python -m reyting build        # reytinglarni hisoblash
 ```
 
@@ -31,7 +31,7 @@ So'ng `docs/index.html` faylini brauzerda oching. Bitta mustaqil HTML fayl kerak
 | Nima kerak | Qayerda |
 |---|---|
 | Ilova qo'shish, havolani yangilash, reytingdan chiqarish (`Faol` = `yo'q`) | `config/ilovalar.xlsx` |
-| Yig'ish vaqtini o'zgartirish | `.github/workflows/kunlik.yml`, `cron` qatorlari |
+| Yig'ish vaqtini o'zgartirish | `.github/workflows/kunlik.yml` dagi `cron` qatorlari va `config/sozlamalar.toml` dagi `asosiy_vaqt` |
 | Metodika salmoqlari va chegaralar | `config/sozlamalar.toml` |
 | Ro'yxatni tekshirish | `python -m reyting check` |
 
@@ -79,7 +79,7 @@ Soat 06:00 gacha ishga tushgan yig'ish oldingi kunga yoziladi, shuning uchun Git
 
 ## Ma'lumot ishonchliligi
 
-- Har so'rov 3 martagacha takrorlanadi, kun davomida yana ikki marta faqat yig'ilmay qolganlari so'raladi.
+- Har so'rov 3 martagacha takrorlanadi, asosiy yig'ishdan keyin yana ikki marta (22:37 va 00:47) yig'ilmay qolganlari so'raladi. Asosiy yig'ish umuman ishlamagan bo'lsa, shu urinishlar to'liq yig'adi.
 - Ilova bir kun yig'ilmasa, oxirgi yaxshi qiymat 7 kungacha ishlatiladi va dashboardda sanasi ko'rsatiladi. Aks holda bitta uzilish butun sektor ballarini siljitib yuborardi.
 - Avval bahosi bor ilovada birdan baho ko'rinmay qolsa, bu xato deb qaraladi.
 - Muvaffaqiyat 80% dan past bo'lsa, jarayon qizil bo'ladi va GitHub xat yuboradi.

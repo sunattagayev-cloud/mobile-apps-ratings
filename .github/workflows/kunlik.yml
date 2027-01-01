@@ -2,10 +2,11 @@ name: Kunlik reyting
 
 on:
   schedule:
-    # Vaqt Toshkent bo'yicha. Yig'ish vaqtini o'zgartirish uchun shu qatorlarni tahrirlang.
+    # Vaqt Toshkent bo'yicha. Yig'ish vaqtini o'zgartirish uchun shu qatorlarni
+    # va config/sozlamalar.toml dagi asosiy_vaqt ni tahrirlang.
     - cron: "37 20 * * *" # asosiy yig'ish — 20:37
       timezone: "Asia/Tashkent"
-    - cron: "37 22 * * *" # yig'ilmay qolganlarini qayta urinish — 22:37
+    - cron: "37 22 * * *" # qayta urinish: yig'ilmay qolganlari, asosiysi o'tib ketgan bo'lsa — hammasi
       timezone: "Asia/Tashkent"
     - cron: "47 0 * * *" # oxirgi urinish — 00:47 (hisobot kuni: oldingi kun)
       timezone: "Asia/Tashkent"
@@ -51,9 +52,8 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.rejim != 'faqat-hisoblash')
         continue-on-error: true
         env:
-          QAYTA: ${{ (github.event_name == 'schedule' && github.event.schedule != '37 20 * * *') || inputs.rejim == 'qayta' }}
-        run: |
-          if [ "$QAYTA" = "true" ]; then python -m reyting collect --missing; else python -m reyting collect; fi
+          REJIM: ${{ github.event_name == 'schedule' && '--auto' || inputs.rejim == 'qayta' && '--missing' || '' }}
+        run: python -m reyting collect $REJIM
 
       - name: Reytinglarni hisoblash
         run: python -m reyting build

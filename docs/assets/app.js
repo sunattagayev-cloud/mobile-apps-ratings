@@ -234,13 +234,14 @@
   const count = r => (r?.gp?.n || 0) + (r?.as?.n || 0);
 
   function rowsFor(day, before, prev) {
+    const same = before?.manba === day.manba;
     return sectorApps().filter(n => day.ilovalar[n]).map(n => {
       const r = day.ilovalar[n], b = before?.ilovalar[n];
       return {
         n, d: r, r: r.r, g: r.g, f: r.f, gp: r.gp?.s, as: r.as?.s, u: r.u.s, cnt: count(r), inst: r.gp?.inst,
         mv: b ? b.r - r.r : null, isNew: !!prev && !b, df: b ? r.f - b.f : null,
-        dcnt: b ? count(r) - count(b) : null, dinst: b?.gp?.inst != null && r.gp?.inst != null ? r.gp.inst - b.gp.inst : null,
-        approx: !!before && before.manba !== day.manba,
+        // Excel'dan yuklangan (yaxlitlangan) va jonli yig'ilgan sonlar farqi haqiqiy o'sish emas — ko'rsatilmaydi
+        dcnt: b && same ? count(r) - count(b) : null, dinst: same && b?.gp?.inst != null && r.gp?.inst != null ? r.gp.inst - b.gp.inst : null,
       };
     }).sort((a, b) => a.r - b.r || a.n.localeCompare(b.n));
   }
@@ -250,7 +251,7 @@
   };
   const move = row => row.mv == null ? (row.isNew ? h("span", { class: "muted" }, t().newIn) : "") :
     row.mv > 0 ? h("span", { class: "up" }, `▲ ${row.mv}`) : row.mv < 0 ? h("span", { class: "down" }, `▼ ${-row.mv}`) : h("span", { class: "muted" }, "=");
-  const delta = (v, approx) => v == null || v === 0 ? "" : h("span", { class: "sub muted num" }, `${approx ? "≈ " : ""}${v > 0 ? "+" : "−"}${short(Math.abs(v))}`);
+  const delta = v => v == null || v === 0 ? "" : h("span", { class: "sub muted num" }, `${v > 0 ? "+" : "−"}${short(Math.abs(v))}`);
 
   function viewRating({ cur, prev, day, before }) {
     const x = t(), rows = rowsFor(day, before, prev), shown = rows.filter(match);
@@ -335,7 +336,7 @@
         h("td", {}, gradeEl(r.g), h("span", { class: "sub muted hide-m", style: "margin-top:3px" }, D.shkala[r.g - 1][S.til])),
         h("td", { class: "final" }, h("b", {}, nf(r.f, 2)), r.df ? h("span", { class: `num ${r.df > 0 ? "up" : "down"}`, style: "margin-left:8px" }, Math.abs(r.df) >= .005 ? `${r.df > 0 ? "+" : "−"}${nf(Math.abs(r.df), 2)}` : "") : "", h("div", { class: "bar" }, h("i", { style: { width: r.f + "%", background: `var(--${fam(r.g)})` } }))),
         scoreCell(r.gp, r.d.gp, "hide-s"), scoreCell(r.as, r.d.as, "hide-s"), h("td", { class: "r cell-num hide-m" }, nf(r.u, 1)),
-        h("td", { class: "r cell-num hide-m" }, nf(r.cnt), delta(r.dcnt, r.approx)), h("td", { class: "r cell-num hide-m" }, short(r.inst), delta(r.dinst, r.approx))))));
+        h("td", { class: "r cell-num hide-m" }, nf(r.cnt), delta(r.dcnt)), h("td", { class: "r cell-num hide-m" }, short(r.inst), delta(r.dinst))))));
   }
 
   /* ───────── Tafsilot oynasi ───────── */

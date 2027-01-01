@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import build as build_mod
 from . import importer
-from .collect import collect
+from .collect import collect, main_run_done
 from .config import Paths, load_apps, load_settings, report_day, validate_apps
 
 
@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
 
     c = sub.add_parser("collect", help="bugungi ma'lumotlarni do'konlardan yig'ish")
     c.add_argument("--missing", action="store_true", help="faqat bugun yig'ilmay qolganlarini")
+    c.add_argument("--auto", action="store_true", help="jadval uchun: asosiy yig'ish bajarilgan bo'lsa — faqat qolganlari, aks holda to'liq")
     c.add_argument("--only", nargs="+", metavar="NOM", help="faqat shu tashkilotlar (sinov uchun)")
 
     b = sub.add_parser("build", help="reytinglarni hisoblash va dashboardni yangilash")
@@ -44,7 +45,9 @@ def main(argv: list[str] | None = None) -> int:
         if unknown := only - {a.name for a in apps}:
             print("Ro'yxatda yo'q:", ", ".join(sorted(unknown)), file=sys.stderr)
             return 2
-        return 0 if collect(paths, settings, apps, report_day(settings), args.missing, only or None) else 1
+        day = report_day(settings)
+        missing = args.missing or (args.auto and main_run_done(paths, day, settings["yigish"]["asosiy_vaqt"]))
+        return 0 if collect(paths, settings, apps, day, missing, only or None) else 1
 
     if args.cmd == "build":
         o = build_mod.build(paths, settings, apps)

@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 from . import app_store, google_play
 from .config import App, Paths
 from .storage import (
-    ERROR, FINAL, NO_RATING, NO_URL, NOT_FOUND, OK, append_log, load_meta, read_snapshot, save_meta, snapshot_days, write_snapshot,
+    ERROR, FINAL, NO_RATING, NO_URL, NOT_FOUND, OK, append_log, load_meta, read_log, read_snapshot, save_meta, snapshot_days, write_snapshot,
 )
 
 
@@ -66,6 +66,11 @@ def _run_store(prefix: str, apps: list[App], key, fetch, cfg: dict, tz, history)
         detail = row.get("xato") or f"{row.get(prefix + '_baholar') or 0:,} baho".replace(",", " ")
         say(f"  {label:<11} {i:>3}/{len(apps)} {mark} {a.name:<45.45} {detail}")
     return out
+
+
+def main_run_done(paths: Paths, day: date, main_time: str) -> bool:
+    """Shu kunning asosiy (kechki) yig'ishi bajarilganmi? Kunduzgi qo'lda ishga tushirish hisobga olinmaydi."""
+    return any(r["hisobot_kuni"] == day.isoformat() and r["rejim"] == "asosiy" and r["boshlandi"] >= f"{day} {main_time}" for r in read_log(paths))
 
 
 def collect(paths: Paths, settings: dict, apps: list[App], day: date, only_missing: bool = False, only: set[str] | None = None) -> bool:
