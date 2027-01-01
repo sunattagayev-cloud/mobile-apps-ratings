@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────
+#  Mobil ilovalar reytingi — sozlamalar
+#  Ushbu faylni o'zgartirgandan so'ng:  python -m reyting build
+# ─────────────────────────────────────────────────────────────
+
+[umumiy]
+vaqt_mintaqasi = "Asia/Tashkent"
+# Yarim tundan keyin (shu soatgacha) ishga tushgan yig'ish oldingi kunga yoziladi.
+# GitHub jadvalni kechiktirib yuborsa ham, oy/yil oxiri sanasi adashmaydi.
+kun_chegarasi_soat = 6
+# Ilova bir kun yig'ilmay qolsa, oxirgi muvaffaqiyatli ma'lumot necha kungacha ishlatiladi
+max_eskirish_kun = 7
+
+[yigish]
+mamlakat = "uz"
+til = "uz"
+kutish_soniya = 1.2          # so'rovlar orasidagi tanaffus
+urinishlar = 3               # xatolikda necha marta qayta uriniladi
+timeout_soniya = 30
+# Muvaffaqiyat shu foizdan past bo'lsa, ish "xato" deb belgilanadi va GitHub email yuboradi
+min_muvaffaqiyat_foiz = 80
+
+# ── Metodika (Bank_mobile_apps_2026_12.xlsx formulalari) ─────
+[metodika]
+# Har bir yulduz bo'yicha ball = baza + (100 − baza) × ko'rsatkich
+# ogirlik — vertikal balldagi salmog'i (yulduz soni kvadrati)
+yulduz_5 = { baza = 50, ogirlik = 25 }
+yulduz_4 = { baza = 40, ogirlik = 16 }
+yulduz_3 = { baza = 30, ogirlik = 9 }
+yulduz_2 = { baza = 20, ogirlik = 4 }
+yulduz_1 = { baza = 10, ogirlik = 1 }
+orin_salmogi = 0.8           # o'rin (RANK) salmog'i
+ulush_salmogi = 0.2          # baholar sonidagi ulush salmog'i
+vertikal_salmogi = 0.5
+gorizontal_salmogi = 0.5
+
+# Foydalanuvchilar faolligi
+faollik_yosh = 0.40          # ilova yoshi
+faollik_yuklash = 0.30       # kunlik yuklanishlar
+faollik_baholar = 0.20       # kunlik baholar
+faollik_ulush = 0.10         # baholarning yuklanishga nisbati
+ulush_baza = 60
+
+# Yakuniy ball
+yakuniy_dokonlar = 0.9       # Google Play + App Store (baholar soniga mutanosib)
+yakuniy_faollik = 0.1
+
+# Shkala: har bir pog'ona 6 ball (94–100 = AAA ... 0–46 = D)
+shkala_qadami = 6

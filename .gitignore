@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Ish fayllari — repo ochiq bo'lgani uchun manba Excel fayllar joylanmaydi
+/kirish/
+/chiqish/
+*.xlsx
+!config/ilovalar.xlsx
+~$*
+.DS_Store

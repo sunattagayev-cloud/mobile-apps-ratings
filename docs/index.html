@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mobil ilovalar reytingi</title>
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("reyting.mavzu");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap band-top">
+    <div class="heading">
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+    <div class="tools" id="tools"></div>
+  </div>
+  <nav class="wrap tabs" id="tabs"></nav>
+</header>
+<div class="filters"><div class="wrap filters-row" id="filters"></div></div>
+<main class="wrap" id="main" aria-live="polite"></main>
+<footer class="wrap" id="footer"></footer>
+<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script src="assets/app.js"></script>
+<script src="data/umumiy.js"></script>
+</body>
+</html>

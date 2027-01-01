@@ -1,0 +1,109 @@
+name: Kunlik reyting
+
+on:
+  schedule:
+    # Vaqt Toshkent bo'yicha. Yig'ish vaqtini o'zgartirish uchun shu qatorlarni tahrirlang.
+    - cron: "37 20 * * *" # asosiy yig'ish — 20:37
+      timezone: "Asia/Tashkent"
+    - cron: "37 22 * * *" # yig'ilmay qolganlarini qayta urinish — 22:37
+      timezone: "Asia/Tashkent"
+    - cron: "47 0 * * *" # oxirgi urinish — 00:47 (hisobot kuni: oldingi kun)
+      timezone: "Asia/Tashkent"
+  workflow_dispatch:
+    inputs:
+      rejim:
+        description: "Nima qilinsin?"
+        type: choice
+        options: ["asosiy", "qayta", "faqat-hisoblash"]
+        default: "asosiy"
+  push:
+    branches: [main]
+    paths: ["config/**", "data/**", "docs/index.html", "docs/assets/**", "reyting/**"]
+
+concurrency:
+  group: reyting
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  yigish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      pages: ${{ steps.pages.outputs.yoqilgan }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+
+      - name: Do'konlardan yig'ish
+        id: yigish
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.rejim != 'faqat-hisoblash')
+        continue-on-error: true
+        env:
+          QAYTA: ${{ (github.event_name == 'schedule' && github.event.schedule != '37 20 * * *') || inputs.rejim == 'qayta' }}
+        run: |
+          if [ "$QAYTA" = "true" ]; then python -m reyting collect --missing; else python -m reyting collect; fi
+
+      - name: Reytinglarni hisoblash
+        run: python -m reyting build
+
+      - name: Natijani saqlash
+        run: |
+          git config user.name "reyting-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/data
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -qm "Ma'lumot: $(TZ=Asia/Tashkent date '+%Y-%m-%d %H:%M')"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+      - name: GitHub Pages yoqilganmi?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          turi=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$turi" = "workflow" ]; then
+            echo "yoqilgan=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Dashboard saytga chiqarilmadi: Settings → Pages → Source: GitHub Actions ni tanlang."
+          fi
+
+      - name: Yig'ish natijasini tekshirish
+        if: steps.yigish.outcome == 'failure'
+        run: |
+          echo "::error::Ma'lumotlarning bir qismi yig'ilmadi. Yig'ilganlari saqlandi, tafsilot yuqoridagi qadamda."
+          exit 1
+
+  sayt:
+    needs: yigish
+    if: ${{ !cancelled() && needs.yigish.outputs.pages == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sayt.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: sayt
+        uses: actions/deploy-pages@v5

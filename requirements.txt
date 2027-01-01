@@ -1,0 +1,4 @@
+google-play-scraper==1.4.0
+requests>=2.31,<3
+openpyxl>=3.1,<4
+tzdata>=2024.1

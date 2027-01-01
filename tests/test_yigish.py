@@ -1,0 +1,134 @@
+import json
+from datetime import date, datetime, timezone
+
+import pytest
+
+from reyting import app_store, collect as col, google_play
+from reyting.config import App, Paths, load_apps, load_settings, report_day
+from reyting.importer import parse_downloads
+from reyting.storage import History, read_snapshot, write_snapshot
+
+SETTINGS = load_settings(Paths())
+
+
+# ── Sana ────────────────────────────────────────────────────
+@pytest.mark.parametrize("utc,kun", [
+    ("2026-12-31T15:37", date(2026, 12, 31)),  # 20:37 Toshkent
+    ("2026-12-31T20:30", date(2026, 12, 31)),  # 01:30 — kechikkan ish, baribir 31-dekabr
+    ("2027-01-01T02:00", date(2027, 1, 1)),    # 07:00
+])
+def test_hisobot_kuni(utc, kun):
+    assert report_day(SETTINGS, datetime.fromisoformat(utc).replace(tzinfo=timezone.utc)) == kun
+
+
+# ── App Store ───────────────────────────────────────────────
+@pytest.mark.parametrize("matn,son", [
+    ("17K Ratings", 17000), ("1.2K Ratings", 1200), ("116K Ratings", 116000), ("1.1M Ratings", 1100000), ("38 Ratings", 38),
+    ("1,234 Ratings", 1234), ("1 Rating", 1), ("Оценок: 1,9 тыс.", 1900), ("2,3\u00a0млн оценок", 2300000), ("", None), (None, None),
+])
+def test_baholar_soni(matn, son):
+    assert app_store.parse_count(matn) == son
+
+
+HEAD = '<title>\u200eMilliy App - App Store</title><time datetime="2026-12-31T10:00:00Z">'
+
+
+def test_appstore_html():
+    page = HEAD + '<div data-testid="amp-rating__average-rating" class="x">4.6</div><div data-testid="amp-rating__rating-count-text">17K Ratings</div>' + "".join(
+        f'<div style="width: {p}%" data-testid="star-row-{s}"></div>' for s, p in ((5, 86), (4, 2), (3, 1), (2, 1), (1, 9)))
+    row, meta = app_store.parse(page)
+    assert (row["as_holat"], row["as_baholar"], row["as_5"], row["as_1"], row["as_ball"]) == ("ok", 17000, 14620, 1530, 4.6)
+    assert row["as_yangilangan"] == "2026-12-31" and meta["as_title"] == "Milliy App"
+
+
+@pytest.mark.parametrize("counts", [[80, 10, 5, 2, 3], [3, 2, 5, 10, 80]])
+def test_appstore_json_tartibi(counts):
+    data = {"a": [{"productId": "1", "ratingAverage": 4.62, "totalNumberOfRatings": 100, "ratingCounts": counts}]}
+    row, _ = app_store.parse(HEAD + f'<script type="application/json" id="d">{json.dumps(data)}</script>', "1")
+    assert (row["as_5"], row["as_1"], row["as_baholar"]) == (80, 3, 100)
+
+
+def test_appstore_notanish_sahifa_xato_beradi():
+    with pytest.raises(google_play.StoreError):
+        app_store.parse(HEAD + "<p>boshqa narsa</p>")
+
+
+# ── Google Play ─────────────────────────────────────────────
+def test_google_play():
+    row, meta = google_play.parse({"title": "X", "histogram": [5, 4, 3, 2, 1], "score": 2.33333, "ratings": 16, "realInstalls": 1234, "installs": "1,000+", "updated": 1767139200, "version": "1.0"})
+    assert (row["gp_1"], row["gp_5"], row["gp_baholar"], row["gp_yuklash"], row["gp_yangilangan"]) == (5, 1, 16, 1234, "2025-12-31")
+    assert google_play.parse({"title": "X", "histogram": [0] * 5})[0]["gp_holat"] == "baho_yoq"
+    with pytest.raises(google_play.StoreError):
+        google_play.parse({"title": None})
+
+
+def test_appbrain_matni():
+    assert [parse_downloads(x) for x in ("5.2 million", "800 thousand", "1.2 billion", 5200000, None)] == [5200000, 800000, 1200000000, 5200000, None]
+
+
+# ── To'liq jarayon ──────────────────────────────────────────
+APPS = [
+    App("BIR", "BANK", "https://play.google.com/store/apps/details?id=a.b&hl=uz", "https://apps.apple.com/uz/app/x/id11", date(2020, 1, 1)),
+    App("IKKI", "BANK", "https://play.google.com/store/apps/details?id=c.d", None, date(2021, 1, 1)),
+]
+
+
+def _ok(n):
+    return {"gp_holat": "ok", "gp_yuklash": 1000, "gp_ball": 4.0, "gp_5": n, "gp_4": 1, "gp_3": 1, "gp_2": 1, "gp_1": 1, "gp_baholar": n + 4}
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    s = {**SETTINGS, "yigish": {**SETTINGS["yigish"], "kutish_soniya": 0, "urinishlar": 2}}
+    monkeypatch.setattr(col.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(app_store, "fetch", lambda *a, **k: ({"as_holat": "ok", "as_ball": 5, "as_5": 3, "as_4": 0, "as_3": 0, "as_2": 0, "as_1": 0, "as_baholar": 3}, {"as_title": "Bir"}))
+    return Paths(tmp_path), s
+
+
+def test_xato_bolsa_eski_qiymat_olinadi_va_qayta_yigiladi(env, monkeypatch):
+    paths, s = env
+    d1, d2 = date(2026, 12, 30), date(2026, 12, 31)
+    monkeypatch.setattr(google_play, "fetch", lambda p, **k: (_ok(10), {"title": p}))
+    assert col.collect(paths, s, APPS, d1)
+
+    def flaky(p, **k):
+        if p == "c.d":
+            raise OSError("uzildi")
+        return _ok(20), {"title": p}
+
+    monkeypatch.setattr(google_play, "fetch", flaky)
+    assert not col.collect(paths, s, APPS, d2)  # 1/2 = 50% < 80% → ish xato deb belgilanadi
+    snap = read_snapshot(paths, d2)
+    assert snap["IKKI"]["gp_holat"] == "xato" and "uzildi" in snap["IKKI"]["xato"]
+
+    data, _, src, _ = History(paths, 7).store(d2, "IKKI", "gp")
+    assert src == d1 and data.counts[5] == 10
+
+    calls = []
+    monkeypatch.setattr(google_play, "fetch", lambda p, **k: calls.append(p) or (_ok(30), {"title": p}))
+    assert col.collect(paths, s, APPS, d2, only_missing=True)
+    assert calls == ["c.d"]  # faqat yig'ilmay qolgani
+    snap = read_snapshot(paths, d2)
+    assert (snap["BIR"]["gp_5"], snap["IKKI"]["gp_5"], snap["IKKI"]["xato"]) == ("20", "30", "")
+
+
+def test_baholar_birdan_yoqolsa_xato_deb_qaraladi(env, monkeypatch):
+    paths, s = env
+    monkeypatch.setattr(google_play, "fetch", lambda p, **k: (_ok(10), {}))
+    col.collect(paths, s, APPS, date(2026, 12, 30))
+    monkeypatch.setattr(google_play, "fetch", lambda p, **k: ({"gp_holat": "baho_yoq"}, {}))
+    col.collect(paths, s, APPS, date(2026, 12, 31))
+    assert read_snapshot(paths, date(2026, 12, 31))["BIR"]["gp_holat"] == "xato"
+
+
+def test_eskirish_chegarasi(tmp_path):
+    paths = Paths(tmp_path)
+    write_snapshot(paths, date(2026, 12, 1), {"BIR": _ok(5)})
+    write_snapshot(paths, date(2026, 12, 20), {"BIR": {"gp_holat": "xato"}})
+    assert History(paths, 7).store(date(2026, 12, 20), "BIR", "gp")[0] is None
+
+
+def test_royxat_toliq():
+    apps = load_apps(Paths())
+    assert len(apps) >= 77 and {a.sector for a in apps} == {"BANK", "PAYMENT ORGANIZATION", "MARKET PLACE", "INSURANCE"}
+    assert all(a.package or a.store_id for a in apps)
