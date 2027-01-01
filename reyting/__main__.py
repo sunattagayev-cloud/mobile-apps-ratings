@@ -18,8 +18,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--root", type=Path, help=argparse.SUPPRESS)
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    c = sub.add_parser("collect", help="bugungi ma'lumotlarni do'konlardan yig'ish")
-    c.add_argument("--missing", action="store_true", help="faqat bugun yig'ilmay qolganlarini")
+    c = sub.add_parser("collect", help="kechagi kun ma'lumotini do'konlardan yig'ish")
+    c.add_argument("--missing", action="store_true", help="faqat yig'ilmay qolganlarini")
     c.add_argument("--auto", action="store_true", help="jadval uchun: asosiy yig'ish bajarilgan bo'lsa — faqat qolganlari, aks holda to'liq")
     c.add_argument("--only", nargs="+", metavar="NOM", help="faqat shu tashkilotlar (sinov uchun)")
 
@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
             print("Ro'yxatda yo'q:", ", ".join(sorted(unknown)), file=sys.stderr)
             return 2
         day = report_day(settings)
-        missing = args.missing or (args.auto and main_run_done(paths, day, settings["yigish"]["asosiy_vaqt"]))
+        missing = args.missing or (args.auto and main_run_done(paths, day))
         return 0 if collect(paths, settings, apps, day, missing, only or None) else 1
 
     if args.cmd == "build":
@@ -68,7 +68,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     problems = validate_apps(apps, report_day(settings))
-    print(f"{len(apps)} ta faol tashkilot")
+    hidden = [a.name for a in apps if a.hidden]
+    print(f"{len(apps)} ta faol tashkilot" + (f", dashboardda yashirilgan: {', '.join(hidden)}" if hidden else ""))
     for x in problems:
         print("  ⚠", f"{x['n']}:", WARNING_TEXT[x["k"]].format(**x))
     return 0

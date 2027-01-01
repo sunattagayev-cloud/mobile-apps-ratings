@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 from . import nashr
 from .config import SECTORS, App, Paths, validate_apps
-from .scoring import SCALE, STARS, AppInput, score_sector
+from .scoring import SCALE, STARS, AppInput, rank_desc, score_sector
 from .storage import ERROR, NOT_FOUND, History, atomic_write, load_meta, read_log, snapshot_days
 
 
@@ -46,7 +46,11 @@ def _store_json(row: dict, prefix: str, result, src: date | None, day: date) -> 
 
 
 def compute_day(day: date, apps: list[App], hist: History, m: dict) -> dict:
-    """Bir kun uchun barcha sektorlar reytingi."""
+    """Bir kun uchun barcha sektorlar reytingi.
+
+    Yashirilgan ilova hisobda qatnashadi (shuning uchun boshqalarning bali o'zgarmaydi),
+    lekin natijaga chiqmaydi va o'rinlar usiz, uzilishsiz beriladi."""
+    hidden = {a.name for a in apps if a.hidden}
     inputs: dict[str, tuple] = {}
     by_sector: dict[str, list[AppInput]] = {}
     for a in apps:
@@ -57,11 +61,12 @@ def compute_day(day: date, apps: list[App], hist: History, m: dict) -> dict:
 
     out: dict[str, dict] = {}
     for sector_apps in by_sector.values():
-        for r in score_sector(sector_apps, day, m):
+        shown = [r for r in score_sector(sector_apps, day, m) if r.name not in hidden]
+        for r, place in zip(shown, rank_desc([r.final for r in shown])):
             gp_row, gp_src, _, as_row, as_src, _ = inputs[r.name]
             u = r.activity
             out[r.name] = {
-                "f": _r(r.final, 4), "r": r.rank, "g": r.grade,
+                "f": _r(r.final, 4), "r": place, "g": r.grade,
                 "gp": _store_json(gp_row, "gp", r.gp, gp_src, day),
                 "as": _store_json(as_row, "as", r.ios, as_src, day),
                 "u": {"s": _r(u.score), "a": _r(u.age), "i": _r(u.installs), "n": _r(u.ratings), "p": _r(u.share),
@@ -69,7 +74,7 @@ def compute_day(day: date, apps: list[App], hist: History, m: dict) -> dict:
             }
     missing = {}
     for a in apps:
-        if a.name not in out:
+        if a.name not in out and not a.hidden:
             _, _, gp_st, _, _, as_st = inputs[a.name]
             missing[a.name] = [gp_st if a.package else "havola_yoq", as_st if a.store_id else "havola_yoq"]
     source = {hist.day(day).get(n, {}).get("manba") for n in out}
@@ -87,6 +92,7 @@ def build(paths: Paths, settings: dict, apps: list[App]) -> dict:
     snapshots = set(snapshot_days(paths))
     archive = {d: rows for d, rows in nashr.load(paths).items() if d not in snapshots}
     days = sorted(snapshots | set(archive))
+    everyone, apps = apps, [a for a in apps if not a.hidden]  # dashboardga faqat ko'rinadiganlari chiqadi
     known = {a.name for a in apps}
     meta = load_meta(paths)
     data = paths.docs / "data"
@@ -98,7 +104,7 @@ def build(paths: Paths, settings: dict, apps: list[App]) -> dict:
         if d in archive:
             last = nashr.day_json(d, archive[d], known, settings["metodika"]["shkala_qadami"])
         else:
-            last = compute_day(d, apps, hist, settings["metodika"])
+            last = compute_day(d, everyone, hist, settings["metodika"])
         atomic_write(data / "kun" / f"{d.isoformat()}.js", _js("REYTING.kun", last, d.isoformat()))
         sources.append(last["manba"])
         for a in apps:
@@ -111,6 +117,9 @@ def build(paths: Paths, settings: dict, apps: list[App]) -> dict:
 
     tz = ZoneInfo(settings["umumiy"]["vaqt_mintaqasi"])
     log = read_log(paths)
+    secret = {a.name for a in everyone if a.hidden}
+    for entry in log:
+        entry["xatolar"] = "; ".join(n for n in entry["xatolar"].split("; ") if n not in secret)
     warnings = validate_apps(apps, datetime.now(tz).date())
     if snapshots:
         errors = hist.day(max(snapshots))

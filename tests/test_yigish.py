@@ -13,9 +13,11 @@ SETTINGS = load_settings(Paths())
 
 # ── Sana ────────────────────────────────────────────────────
 @pytest.mark.parametrize("utc,kun", [
-    ("2026-12-31T15:37", date(2026, 12, 31)),  # 20:37 Toshkent
-    ("2026-12-31T20:30", date(2026, 12, 31)),  # 01:30 — kechikkan ish, baribir 31-dekabr
-    ("2027-01-01T02:00", date(2027, 1, 1)),    # 07:00
+    ("2027-01-01T19:01", date(2027, 1, 1)),   # 02.01 00:01 Toshkent → 01-yanvar
+    ("2027-01-02T19:01", date(2027, 1, 2)),   # 03.01 00:01 → 02-yanvar
+    ("2027-01-02T05:40", date(2027, 1, 1)),   # 02.01 10:40 — GitHub kechiktirgan, baribir 01-yanvar
+    ("2027-01-31T19:01", date(2027, 1, 31)),  # 01.02 00:01 → oy yakuni
+    ("2027-12-31T19:01", date(2027, 12, 31)), # 01.01.2028 00:01 → yil yakuni
 ])
 def test_hisobot_kuni(utc, kun):
     assert report_day(SETTINGS, datetime.fromisoformat(utc).replace(tzinfo=timezone.utc)) == kun
@@ -118,14 +120,45 @@ def test_xato_bolsa_eski_qiymat_olinadi_va_qayta_yigiladi(env, monkeypatch):
 def test_asosiy_yigish_otib_ketsa_keyingisi_toliq_yigadi(tmp_path):
     from reyting.storage import append_log
 
-    paths, day = Paths(tmp_path), date(2026, 12, 31)
-    yoz = lambda t, r="asosiy": append_log(paths, {"hisobot_kuni": "2026-12-31", "boshlandi": t, "rejim": r})  # noqa: E731
-    assert not col.main_run_done(paths, day, "20:00")
-    yoz("2026-12-31 10:00")  # kunduzi qo'lda ishga tushirilgan
-    yoz("2026-12-31 22:37", "qayta")
-    assert not col.main_run_done(paths, day, "20:00")
-    yoz("2027-01-01 00:47")  # kechikkan, lekin to'liq yig'ish
-    assert col.main_run_done(paths, day, "20:00")
+    paths, day = Paths(tmp_path), date(2027, 1, 1)
+    yoz = lambda t, r="asosiy": append_log(paths, {"hisobot_kuni": "2027-01-01", "boshlandi": t, "rejim": r})  # noqa: E731
+    assert not col.main_run_done(paths, day)
+    yoz("2027-01-01 21:28")  # kun hali tugamagan edi — hisobga olinmaydi
+    yoz("2027-01-02 00:31", "qayta")
+    assert not col.main_run_done(paths, day)
+    yoz("2027-01-02 01:41")  # kun tugagandan keyingi to'liq yig'ish
+    assert col.main_run_done(paths, day)
+
+
+def test_exceldan_yuklangan_kun_ustidan_yozilmaydi(env, monkeypatch):
+    paths, s = env
+    day = date(2026, 12, 31)
+    write_snapshot(paths, day, {"BIR": {**_ok(7), "manba": "import"}})
+    monkeypatch.setattr(google_play, "fetch", lambda *a, **k: pytest.fail("yig'ish boshlanmasligi kerak"))
+    assert col.collect(paths, s, APPS, day)
+    assert read_snapshot(paths, day)["BIR"]["gp_5"] == "7"
+
+
+def test_yashirin_ilova_yigiladi_lekin_dashboardga_chiqmaydi(env, monkeypatch):
+    from dataclasses import replace
+
+    from reyting.build import build
+
+    paths, s = env
+    monkeypatch.setattr(google_play, "fetch", lambda p, **k: (_ok(10 if p == "a.b" else 500 if p == "c.d" else 3), {"title": p}))
+    apps = [*APPS, App("UCH", "BANK", "https://play.google.com/store/apps/details?id=e.f", None, date(2022, 1, 1))]
+    day = date(2027, 1, 1)
+    col.collect(paths, s, apps, day)
+    ochiq = build(paths, s, apps)["ballar"]
+    berk = [replace(a, hidden=a.name == "IKKI") for a in apps]
+    col.collect(paths, s, berk, day)
+    assert read_snapshot(paths, day)["IKKI"]["gp_5"] == "500"  # yig'ilyapti
+    o = build(paths, s, berk)
+    files = "".join(p.read_text(encoding="utf-8") for p in (paths.docs / "data").rglob("*.js"))
+    assert "IKKI" not in files and "IKKI" not in o["ballar"]
+    assert o["ballar"]["BIR"] == ochiq["BIR"] and o["ballar"]["UCH"] == ochiq["UCH"]  # boshqalarning bali o'zgarmaydi
+    text = (paths.docs / "data" / "kun" / "2027-01-01.js").read_text(encoding="utf-8")
+    assert sorted(r["r"] for r in json.loads(text[text.index("{") : text.rindex("}") + 1])["ilovalar"].values()) == [1, 2]
 
 
 def test_baholar_birdan_yoqolsa_xato_deb_qaraladi(env, monkeypatch):

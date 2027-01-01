@@ -116,7 +116,7 @@ const METODIKA_MATNI = {
     ["Do'kon balli", `Vertikal (${p(m.vertikal_salmogi)}) va gorizontal (${p(m.gorizontal_salmogi)}) ballar yig'indisi. Google Play va App Store uchun alohida hisoblanadi.`],
     ["Foydalanuvchilar faolligi", `Ilova yoshi ${p(m.faollik_yosh)}, kunlik yuklashlar ${p(m.faollik_yuklash)}, kunlik baholar ${p(m.faollik_baholar)}, baholarning yuklashlarga nisbati ${p(m.faollik_ulush)}.`],
     ["Yakuniy ball", `Ikki do'kon balli baholar soniga mutanosib qo'shiladi (${p(m.yakuniy_dokonlar)}) va faollik balli qo'shiladi (${p(m.yakuniy_faollik)}).`],
-    ["Davr reytingi", "Kunlik, haftalik, oylik va yillik reyting davr ichida ma'lumot yig'ilgan oxirgi sana holatiga olinadi. Davr tugamagan bo'lsa, «joriy» deb belgilanadi."],
+    ["Davr reytingi", "Kunlik, haftalik, oylik va yillik reyting davr ichida ma'lumot yig'ilgan oxirgi sana holatiga olinadi. Har bir kunning ma'lumoti kun tugagach, ertasi kuni 00:01 da yig'iladi. Davr tugamagan bo'lsa, «joriy» deb belgilanadi."],
     ["Oylik arxiv", "2026-yil dekabrgacha bo'lgan oylar uchun agentlik avval e'lon qilgan natijalar o'zgarishsiz ko'rsatiladi."],
   ],
   ru: (m, p, s) => [
@@ -125,7 +125,7 @@ const METODIKA_MATNI = {
     ["Балл магазина", `Сумма вертикального (${p(m.vertikal_salmogi)}) и горизонтального (${p(m.gorizontal_salmogi)}) баллов. Считается отдельно для Google Play и App Store.`],
     ["Активность пользователей", `Возраст приложения ${p(m.faollik_yosh)}, загрузки в день ${p(m.faollik_yuklash)}, оценки в день ${p(m.faollik_baholar)}, отношение оценок к загрузкам ${p(m.faollik_ulush)}.`],
     ["Итоговый балл", `Баллы двух магазинов складываются пропорционально числу оценок (${p(m.yakuniy_dokonlar)}), затем добавляется активность (${p(m.yakuniy_faollik)}).`],
-    ["Рейтинг за период", "Дневной, недельный, месячный и годовой рейтинг берётся на последнюю дату сбора внутри периода. Незавершённый период помечен как «текущий»."],
+    ["Рейтинг за период", "Дневной, недельный, месячный и годовой рейтинг берётся на последнюю дату сбора внутри периода. Данные за каждый день собираются после его завершения, в 00:01 следующего дня. Незавершённый период помечен как «текущий»."],
     ["Месячный архив", "За месяцы до декабря 2026 года показаны ранее опубликованные агентством результаты без изменений."],
   ],
   en: (m, p, s) => [
@@ -134,7 +134,7 @@ const METODIKA_MATNI = {
     ["Store score", `The sum of the vertical (${p(m.vertikal_salmogi)}) and horizontal (${p(m.gorizontal_salmogi)}) scores, calculated separately for Google Play and App Store.`],
     ["User activity", `App age ${p(m.faollik_yosh)}, downloads per day ${p(m.faollik_yuklash)}, ratings per day ${p(m.faollik_baholar)}, ratings-to-downloads ratio ${p(m.faollik_ulush)}.`],
     ["Final score", `The two store scores are combined in proportion to their number of ratings (${p(m.yakuniy_dokonlar)}), then the activity score is added (${p(m.yakuniy_faollik)}).`],
-    ["Period rating", "Daily, weekly, monthly and yearly ratings are taken as of the last collection date within the period. A period that is not closed yet is marked “current”."],
+    ["Period rating", "Daily, weekly, monthly and yearly ratings are taken as of the last collection date within the period. Data for each day is collected after the day ends, at 00:01 on the next day. A period that is not closed yet is marked “current”."],
     ["Monthly archive", "For months before December 2026, the results already published by the agency are shown unchanged."],
   ],
 };

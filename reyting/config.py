@@ -31,6 +31,7 @@ class App:
     as_url: str | None
     released: date | None
     note: str = ""
+    hidden: bool = False  # yig'iladi va hisobda qatnashadi, lekin dashboardga chiqmaydi
 
     @property
     def package(self) -> str | None:
@@ -83,10 +84,13 @@ def load_settings(paths: Paths) -> dict:
 
 
 def report_day(settings: dict, now: datetime | None = None) -> date:
-    """Hisobot kuni (Toshkent vaqti bilan, yarim tundan keyingi kechikishni hisobga olib)."""
+    """Hisobot kuni — har doim kecha (Toshkent vaqti bilan).
+
+    01-yanvar ma'lumoti 02-yanvar 00:01 da yig'iladi. GitHub ishni bir necha soat kechiktirsa ham,
+    sana o'zgarmaydi: 02-yanvar davomidagi har qanday yig'ish 01-yanvarga yoziladi."""
     tz = ZoneInfo(settings["umumiy"]["vaqt_mintaqasi"])
     now = now.astimezone(tz) if now else datetime.now(tz)
-    return (now.replace(tzinfo=None) - timedelta(hours=settings["umumiy"]["kun_chegarasi_soat"])).date()
+    return now.date() - timedelta(days=1)
 
 
 def normalize_sector(value: str) -> str:
@@ -128,7 +132,8 @@ def load_apps(paths: Paths, include_inactive: bool = False) -> list[App]:
         if name in seen:
             raise ValueError(f"{paths.apps.name}: '{name}' ikki marta yozilgan")
         seen.add(name)
-        if not include_inactive and str(r.get("Faol") or "ha").strip().lower() in {"yo'q", "yoq", "no", "0", "нет"}:
+        status = str(r.get("Faol") or "ha").strip().lower()
+        if not include_inactive and status in {"yo'q", "yoq", "no", "0", "нет"}:
             continue
         apps.append(
             App(
@@ -138,6 +143,7 @@ def load_apps(paths: Paths, include_inactive: bool = False) -> list[App]:
                 as_url=(str(r.get("App Store URL") or "").strip() or None),
                 released=to_date(r.get("Chiqarilgan sana")),
                 note=str(r.get("Izoh") or "").strip(),
+                hidden=status == "yashirin",
             )
         )
     return apps

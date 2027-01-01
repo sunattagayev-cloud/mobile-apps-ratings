@@ -2,21 +2,25 @@ name: Kunlik reyting
 
 on:
   schedule:
-    # Vaqt Toshkent bo'yicha. Yig'ish vaqtini o'zgartirish uchun shu qatorlarni
-    # va config/sozlamalar.toml dagi asosiy_vaqt ni tahrirlang.
-    - cron: "37 20 * * *" # asosiy yig'ish — 20:37
+    # Vaqt Toshkent bo'yicha. Har bir kun ma'lumoti kun tugagach yig'iladi:
+    # 02-yanvar 00:01 dagi ish 01-yanvar ma'lumotini oladi (hisobot kuni — har doim kecha).
+    - cron: "1 0 * * *" # asosiy yig'ish — 00:01
       timezone: "Asia/Tashkent"
-    - cron: "37 22 * * *" # qayta urinish: yig'ilmay qolganlari, asosiysi o'tib ketgan bo'lsa — hammasi
+    # Zaxira urinishlar: asosiysi kechiksa yoki o'tib ketsa — to'liq yig'adi,
+    # bajarilgan bo'lsa — faqat yig'ilmay qolgan ilovalarni qayta so'raydi.
+    - cron: "31 0 * * *" # 00:31
       timezone: "Asia/Tashkent"
-    - cron: "47 0 * * *" # oxirgi urinish — 00:47 (hisobot kuni: oldingi kun)
+    - cron: "41 1 * * *" # 01:41
+      timezone: "Asia/Tashkent"
+    - cron: "11 5 * * *" # 05:11
       timezone: "Asia/Tashkent"
   workflow_dispatch:
     inputs:
       rejim:
-        description: "Nima qilinsin?"
+        description: "Nima qilinsin? (kechagi kun uchun)"
         type: choice
-        options: ["asosiy", "qayta", "faqat-hisoblash"]
-        default: "asosiy"
+        options: ["yigilmaganlarini", "toliq-qayta-yigish", "faqat-hisoblash"]
+        default: "yigilmaganlarini"
   push:
     branches: [main]
     paths: ["config/**", "data/**", "docs/index.html", "docs/assets/**", "reyting/**"]
@@ -52,8 +56,9 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.rejim != 'faqat-hisoblash')
         continue-on-error: true
         env:
-          REJIM: ${{ github.event_name == 'schedule' && '--auto' || inputs.rejim == 'qayta' && '--missing' || '' }}
-        run: python -m reyting collect $REJIM
+          REJIM: ${{ inputs.rejim }}
+        run: |
+          if [ "$REJIM" = "toliq-qayta-yigish" ]; then python -m reyting collect; else python -m reyting collect --auto; fi
 
       - name: Reytinglarni hisoblash
         run: python -m reyting build

@@ -6,7 +6,7 @@ import random
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from . import app_store, google_play
@@ -68,9 +68,10 @@ def _run_store(prefix: str, apps: list[App], key, fetch, cfg: dict, tz, history)
     return out
 
 
-def main_run_done(paths: Paths, day: date, main_time: str) -> bool:
-    """Shu kunning asosiy (kechki) yig'ishi bajarilganmi? Kunduzgi qo'lda ishga tushirish hisobga olinmaydi."""
-    return any(r["hisobot_kuni"] == day.isoformat() and r["rejim"] == "asosiy" and r["boshlandi"] >= f"{day} {main_time}" for r in read_log(paths))
+def main_run_done(paths: Paths, day: date) -> bool:
+    """Shu kun tugagandan keyin (ertasi kuni 00:00 dan so'ng) to'liq yig'ish bajarilganmi?"""
+    closed = f"{day + timedelta(days=1)} 00:00"
+    return any(r["hisobot_kuni"] == day.isoformat() and r["rejim"] == "asosiy" and r["boshlandi"] >= closed for r in read_log(paths))
 
 
 def collect(paths: Paths, settings: dict, apps: list[App], day: date, only_missing: bool = False, only: set[str] | None = None) -> bool:
@@ -81,6 +82,9 @@ def collect(paths: Paths, settings: dict, apps: list[App], day: date, only_missi
     tz = ZoneInfo(settings["umumiy"]["vaqt_mintaqasi"])
     started = datetime.now(tz)
     rows = read_snapshot(paths, day)
+    if rows and all(r.get("manba") == "import" for r in rows.values()):
+        say(f"{day} ma'lumoti Excel'dan yuklangan — ustidan yozilmaydi.")
+        return True
     history = [read_snapshot(paths, d) for d in reversed([d for d in snapshot_days(paths) if d < day][-7:])]
 
     def needed(prefix: str) -> list[App]:
@@ -92,7 +96,7 @@ def collect(paths: Paths, settings: dict, apps: list[App], day: date, only_missi
     todo = {"gp": needed("gp"), "as": needed("as")}
     say(f"Hisobot kuni: {day}  |  Google Play: {len(todo['gp'])} ta, App Store: {len(todo['as'])} ta ilova")
     if not todo["gp"] and not todo["as"]:
-        say("Bugungi ma'lumotlar to'liq — qo'shimcha yig'ish kerak emas.")
+        say(f"{day} ma'lumotlari to'liq — qo'shimcha yig'ish kerak emas.")
         return True
 
     session = requests.Session()

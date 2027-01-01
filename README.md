@@ -3,7 +3,7 @@
 Banklar, to'lov tashkilotlari, marketpleyslar va sug'urta kompaniyalarining jismoniy shaxslar uchun ilovalarini har kuni Google Play va App Store ma'lumotlari asosida baholaydi. Natija brauzerda ochiladigan dashboardda kunlik, haftalik, oylik va yillik reyting ko'rinishida chiqadi.
 
 ```
-har kuni 20:37 (Toshkent)
+har kuni 00:01 (Toshkent) — tugagan kun uchun
   Google Play ─┐
                ├─► data/snapshots/2027/2027-01-01.csv ─► reyting ─► docs/index.html
   App Store ───┘         (har kun uchun bitta fayl)     (metodika)     (dashboard)
@@ -20,7 +20,7 @@ har kuni 20:37 (Toshkent)
 
 ```bash
 pip install -r requirements.txt
-python -m reyting collect      # bugungi ma'lumotni yig'ish (taxminan 3 daqiqa)
+python -m reyting collect      # kechagi kun ma'lumotini yig'ish (taxminan 3 daqiqa)
 python -m reyting build        # reytinglarni hisoblash
 ```
 
@@ -30,12 +30,21 @@ So'ng `docs/index.html` faylini brauzerda oching. Bitta mustaqil HTML fayl kerak
 
 | Nima kerak | Qayerda |
 |---|---|
-| Ilova qo'shish, havolani yangilash, reytingdan chiqarish (`Faol` = `yo'q`) | `config/ilovalar.xlsx` |
-| Yig'ish vaqtini o'zgartirish | `.github/workflows/kunlik.yml` dagi `cron` qatorlari va `config/sozlamalar.toml` dagi `asosiy_vaqt` |
+| Ilova qo'shish, havolani yangilash | `config/ilovalar.xlsx` |
+| Ilovani vaqtincha yashirish yoki butunlay chiqarish | `config/ilovalar.xlsx`, `Faol` ustuni (pastga qarang) |
+| Yig'ish vaqtini o'zgartirish | `.github/workflows/kunlik.yml` dagi `cron` qatorlari |
 | Metodika salmoqlari va chegaralar | `config/sozlamalar.toml` |
 | Ro'yxatni tekshirish | `python -m reyting check` |
 | Sloganlar, ogohlantirish matni, sayt va Telegram havolalari, tarjimalar (uz, ru, en) | `docs/assets/matn.js` |
 | Logotip | `docs/assets/logo.svg` (sarlavha, karta va pastki qismda), `belgi.svg` (brauzer yorlig'i) |
+
+`Faol` ustuni qiymatlari:
+
+| Qiymat | Yig'iladi | Hisobda qatnashadi | Dashboardda ko'rinadi |
+|---|---|---|---|
+| `ha` | ha | ha | ha |
+| `yashirin` | ha | ha, shuning uchun boshqalarning bali o'zgarmaydi | yo'q, o'rinlar usiz beriladi |
+| `yo'q` | yo'q | yo'q | yo'q |
 
 O'zgarish `main` ga tushishi bilan reytinglar qayta hisoblanadi. Diqqat: salmoq yoki ro'yxat o'zgarsa, **o'tgan kunlar reytingi ham** yangi qoida bilan qayta hisoblanadi.
 
@@ -79,11 +88,11 @@ REYTING_ETALON=/yo'l/Bank_mobile_apps_2026_12.xlsx python -m pytest
 
 Reyting davr ichida ma'lumot yig'ilgan **oxirgi sana** holatiga olinadi: oylik uchun oyning oxirgi kuni, haftalik uchun yakshanba, yillik uchun 31-dekabr. Tugamagan davr «joriy» deb belgilanadi.
 
-Soat 06:00 gacha ishga tushgan yig'ish oldingi kunga yoziladi, shuning uchun GitHub jadvalni kechiktirsa ham oy va yil yakuni sanasi adashmaydi.
+Har bir kunning ma'lumoti kun tugagach yig'iladi: 01-yanvar ma'lumoti 02-yanvar 00:01 da, 31-yanvar ma'lumoti 01-fevral 00:01 da. Hisobot kuni har doim **kecha** deb olinadi, shuning uchun GitHub ishni bir necha soat kechiktirsa ham sana adashmaydi. Excel'dan yuklangan kunlar ustidan avtomatik yig'ish yozmaydi.
 
 ## Ma'lumot ishonchliligi
 
-- Har so'rov 3 martagacha takrorlanadi, asosiy yig'ishdan keyin yana ikki marta (22:37 va 00:47) yig'ilmay qolganlari so'raladi. Asosiy yig'ish umuman ishlamagan bo'lsa, shu urinishlar to'liq yig'adi.
+- Har so'rov 3 martagacha takrorlanadi, asosiy yig'ishdan keyin yana uch marta (00:31, 01:41 va 05:11) yig'ilmay qolganlari so'raladi. Asosiy yig'ish umuman ishlamagan bo'lsa, shu urinishlar to'liq yig'adi.
 - Ilova bir kun yig'ilmasa, oxirgi yaxshi qiymat 7 kungacha ishlatiladi va dashboardda sanasi ko'rsatiladi. Aks holda bitta uzilish butun sektor ballarini siljitib yuborardi.
 - Avval bahosi bor ilovada birdan baho ko'rinmay qolsa, bu xato deb qaraladi.
 - Muvaffaqiyat 80% dan past bo'lsa, jarayon qizil bo'ladi va GitHub xat yuboradi.
