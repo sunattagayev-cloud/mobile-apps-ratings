@@ -25,7 +25,7 @@ def parse(info: dict) -> tuple[dict, dict]:
         **{f"gp_{star}": hist[star - 1] for star in (5, 4, 3, 2, 1)},
         "gp_baholar": info.get("ratings") or sum(hist) or None,
         "gp_yangilangan": datetime.fromtimestamp(updated, timezone.utc).date().isoformat() if isinstance(updated, int) else None,
-        "gp_versiya": info.get("version"),
+        "gp_versiya": None if info.get("version") == "Varies with device" else info.get("version"),
     }
     meta = {"title": info["title"], "icon": info.get("icon"), "developer": info.get("developer"), "gp_released": info.get("released")}
     return row, meta

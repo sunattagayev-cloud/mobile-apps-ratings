@@ -104,8 +104,9 @@ def parse(page: str, store_id: str | None = None) -> tuple[dict, dict]:
     title = re.search(r'<meta property="og:title" content="([^"]*)"', page) or re.search(r"<title>([^<]*)</title>", page)
     if not title:
         raise StoreError("App Store sahifasi tahlil qilinmadi (title yo'q)")
-    updated = re.search(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})', page)
-    version = re.search(r">\s*Version\s+([\w.\-]+)\s*<", page)
+    # Sharhlar sanasi "2023-09-11T10:00:00Z" ko'rinishida, versiya sanasi esa faqat "2026-12-30"
+    updated = re.search(r'<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"', page)
+    version = re.search(r">\s*Version\s+(\d[\w.\-]*)\s*<", page)
     row = {
         "as_yangilangan": updated.group(1) if updated else None,
         "as_versiya": version.group(1) if version else None,

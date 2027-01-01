@@ -30,7 +30,10 @@ def test_baholar_soni(matn, son):
     assert app_store.parse_count(matn) == son
 
 
-HEAD = '<title>\u200eMilliy App - App Store</title><time datetime="2026-12-31T10:00:00Z">'
+HEAD = (
+    '<title>\u200eMilliy App - App Store</title><h2>Version History</h2><time datetime="2023-09-11T10:00:00Z">sharh</time>'
+    '<h4>Version 3.2.29</h4><time datetime="2026-12-31">'
+)
 
 
 def test_appstore_html():
@@ -38,7 +41,7 @@ def test_appstore_html():
         f'<div style="width: {p}%" data-testid="star-row-{s}"></div>' for s, p in ((5, 86), (4, 2), (3, 1), (2, 1), (1, 9)))
     row, meta = app_store.parse(page)
     assert (row["as_holat"], row["as_baholar"], row["as_5"], row["as_1"], row["as_ball"]) == ("ok", 17000, 14620, 1530, 4.6)
-    assert row["as_yangilangan"] == "2026-12-31" and meta["as_title"] == "Milliy App"
+    assert row["as_yangilangan"] == "2026-12-31" and row["as_versiya"] == "3.2.29" and meta["as_title"] == "Milliy App"
 
 
 @pytest.mark.parametrize("counts", [[80, 10, 5, 2, 3], [3, 2, 5, 10, 80]])

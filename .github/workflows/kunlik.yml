@@ -62,6 +62,7 @@ jobs:
         run: |
           git config user.name "reyting-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data && touch data/.gitkeep
           git add data docs/data
           if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
           git commit -qm "Ma'lumot: $(TZ=Asia/Tashkent date '+%Y-%m-%d %H:%M')"
