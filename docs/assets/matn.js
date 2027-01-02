@@ -6,6 +6,7 @@ const AGENTLIK = {
   nom: "Standard and Sensitive Ratings",
   sayt: "https://snsratings.uz/",
   telegram: "https://t.me/snsratings",
+  shkala: "(uz)", // milliy shkala belgisi: har bir reyting oldida yoziladi — (uz) AAA
   yil: 2027, // © yili; ma'lumot keyingi yilga o'tsa, o'zi yangilanadi
 };
 

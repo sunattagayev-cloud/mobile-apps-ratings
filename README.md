@@ -69,7 +69,7 @@ Hisob `reyting/scoring.py` da, `Bank_mobile_apps_*.xlsx` formulalariga mos. Har 
 2. **Gorizontal ball.** O'rtacha yulduz / 5 × 100.
 3. **Do'kon balli.** Ikkalasining o'rtachasi, Google Play va App Store uchun alohida.
 4. **Faollik.** Ilova yoshi 40%, kunlik yuklashlar 30%, kunlik baholar 20%, baholar/yuklashlar 10%.
-5. **Yakuniy ball.** Do'kon ballari (baholar soniga mutanosib) 90% + faollik 10%. Shkala: AAA (94–100) … D (0–46).
+5. **Yakuniy ball.** Do'kon ballari (baholar soniga mutanosib) 90% + faollik 10%. Shkala milliy, har doim `(uz)` belgisi bilan yoziladi: (uz) AAA (94–100) … (uz) D (0–46).
 
 Excel'da javobi yo'q holatlar uchun qoidalar:
 

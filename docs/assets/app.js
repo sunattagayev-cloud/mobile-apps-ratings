@@ -52,7 +52,9 @@
   const iso = d => d.toISOString().slice(0, 10);
   const plus = (d, n) => { const x = utc(d); x.setUTCDate(x.getUTCDate() + n); return iso(x); };
   const fam = g => g <= 3 ? "a" : g <= 6 ? "b" : g <= 9 ? "c" : "d";
-  const gradeEl = g => h("span", { class: `grade g${fam(g)}`, title: D.shkala[g - 1][S.til] }, D.shkala[g - 1].k);
+  // Reyting milliy shkalada beriladi: (uz) AAA. Qatordan qatorga bo'linmasligi uchun bo'sh joy ajralmas
+  const gradeName = g => `${AGENTLIK.shkala}\u00a0${D.shkala[g - 1].k}`;
+  const gradeEl = g => h("span", { class: `grade g${fam(g)}`, title: D.shkala[g - 1][S.til] }, h("small", {}, AGENTLIK.shkala), `\u00a0${D.shkala[g - 1].k}`);
   const sectorApps = () => Object.keys(D.ilovalar).filter(n => D.ilovalar[n].s === S.sek);
   const safeUrl = u => /^https:\/\//.test(u || "") ? u : null;
 
@@ -424,13 +426,13 @@
       svg.append(
         h("svg:rect", { x: x0 + 1, y: top - 6, width: w - 2, height: base - top + 6, fill: `var(--${fam(i + 1)}-bg)`, opacity: .55 }),
         h("svg:rect", { x: x0 + 1, y: base, width: w - 2, height: 5, fill: `var(--${fam(i + 1)})` }),
-        h("svg:text", { x: x0 + w / 2, y: base + 25, "text-anchor": "middle", fill: `var(--${fam(i + 1)})`, style: "font:800 18px var(--cond)" }, g.k),
+        h("svg:text", { x: x0 + w / 2, y: base + 25, "text-anchor": "middle", fill: `var(--${fam(i + 1)})`, style: "font:800 18px var(--cond)" }, h("svg:tspan", { style: "font-size:16.5px;font-weight:700" }, AGENTLIK.shkala), `\u00a0${g.k}`),
         h("svg:text", { x: X(hi), y: base + 42, "text-anchor": i ? "middle" : "end", fill: "var(--muted)", style: "font:500 13px var(--cond)" }, hi));
     });
     for (const { r, cx, lane } of placed) {
       const y = base - 6 - size - lane * (size + 4), x0 = cx - size / 2, info = D.ilovalar[r.n], id = "c" + Math.random().toString(36).slice(2);
       const g = h("svg:g", {
-        class: "mark" + (match(r) ? "" : " dim"), tabindex: 0, role: "button", "aria-label": `${r.r}. ${r.n}: ${nf(r.f, 2)}`,
+        class: "mark" + (match(r) ? "" : " dim"), tabindex: 0, role: "button", "aria-label": `${r.r}. ${r.n}: ${nf(r.f, 2)}, ${gradeName(r.g)}`,
         onclick: () => openDetail(r.n, cur), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(r.n, cur); } },
       },
         h("svg:rect", { x: x0, y, width: size, height: size, rx: corner, fill: "var(--soft)" }),
@@ -438,7 +440,7 @@
         h("svg:clipPath", { id }, h("svg:rect", { x: x0, y, width: size, height: size, rx: corner })),
         safeUrl(info.i) ? h("svg:image", { href: iconUrl(info.i), x: x0, y, width: size, height: size, "clip-path": `url(#${id})`, preserveAspectRatio: "xMidYMid slice", onerror: e => e.target.remove() }) : null,
         h("svg:rect", { class: "ring", x: x0, y, width: size, height: size, rx: corner, fill: "none" }));
-      hover(g, () => [h("b", {}, `${nf(r.f, 2)}  ${D.shkala[r.g - 1].k}`), h("div", {}, `${r.r}. ${r.n}`), info.t ? h("div", { class: "muted" }, info.t) : ""]);
+      hover(g, () => [h("b", {}, `${nf(r.f, 2)}  ${gradeName(r.g)}`), h("div", {}, `${r.r}. ${r.n}`), info.t ? h("div", { class: "muted" }, info.t) : ""]);
       svg.append(g);
     }
     return svg;
@@ -635,7 +637,7 @@
       ...["Google Play", "App Store"].flatMap(s => [5, 4, 3, 2, 1].map(n => `${s} ${n}★`))];
     const sheet = sec => {
       const keep = S.sek; S.sek = sec.id;
-      const rows = rowsFor(day, before, prev).map(r => [r.r, r.mv, r.n, D.ilovalar[r.n].t, `(uz) ${D.shkala[r.g - 1].k}`, r.f, r.gp, r.as, r.u, r.cnt, r.inst, ...(r.d.gp?.c || Array(5).fill(null)), ...(r.d.as?.c || Array(5).fill(null))]);
+      const rows = rowsFor(day, before, prev).map(r => [r.r, r.mv, r.n, D.ilovalar[r.n].t, `${AGENTLIK.shkala} ${D.shkala[r.g - 1].k}`, r.f, r.gp, r.as, r.u, r.cnt, r.inst, ...(r.d.gp?.c || Array(5).fill(null)), ...(r.d.as?.c || Array(5).fill(null))]);
       S.sek = keep;
       return { name: sec[S.til], rows: [[`${AGENTLIK.nom}. ${x.title}. ${sec[S.til]}`], [x.sub(dm(cur.asof), x.per[S.per], cur.open)], [`${x.disclaimer} © ${Math.max(AGENTLIK.yil, +cur.asof.slice(0, 4))} ${AGENTLIK.nom}`], head, ...rows] };
     };
